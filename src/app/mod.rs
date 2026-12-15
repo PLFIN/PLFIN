@@ -22,9 +22,9 @@ mod types;
 
 pub use forms::*;
 use helpers::{
-    backup_dir, data_directory, database_path, export_dir, move_file, parse_date_strict,
-    parse_decimal_optional, parse_decimal_strict, publish_recovery, recovery_path, remove_sidecars,
-    same_path, sanitize_filename, write_csv,
+    backup_dir, data_directory, database_path, export_dir, migrate_legacy_data, move_file,
+    parse_date_strict, parse_decimal_optional, parse_decimal_strict, publish_recovery,
+    recovery_path, remove_sidecars, same_path, sanitize_filename, write_csv,
 };
 pub use helpers::{
     currency_choices, currency_symbol, expense_categories, parse_date, parse_date_opt, parse_dec,
@@ -117,6 +117,7 @@ impl Default for App {
 
 impl App {
     pub fn new() -> Self {
+        migrate_legacy_data();
         let path = database_path();
         let mut startup_error = None;
         let encrypted = match Database::is_encrypted(&path) {

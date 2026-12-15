@@ -175,6 +175,17 @@ pub(super) fn sanitize_filename(name: &str) -> String {
         .collect()
 }
 
+/// Name of the live database inside the data directory.
+pub(super) const DATABASE_FILE: &str = "plfin.db";
+
+/// Identity of the pre-rename build. Only used to adopt existing installs.
+mod legacy {
+    pub const QUALIFIER: &str = "com";
+    pub const ORGANIZATION: &str = "ledger";
+    pub const APPLICATION: &str = "Ledger";
+    pub const DATABASE_FILE: &str = "ledger.db";
+}
+
 pub(super) fn data_directory() -> PathBuf {
     if let Some(dirs) = directories::ProjectDirs::from("com", "plfin", "PLFIN") {
         let dir = dirs.data_dir().to_path_buf();
@@ -187,7 +198,80 @@ pub(super) fn data_directory() -> PathBuf {
 }
 
 pub(super) fn database_path() -> PathBuf {
-    data_directory().join("plfin.db")
+    let dir = data_directory();
+    let path = dir.join(DATABASE_FILE);
+    // Never start a fresh database next to one that the migration could not
+    // move: a failed rename must not look like data loss.
+    let legacy = dir.join(legacy::DATABASE_FILE);
+    if !path.exists() && legacy.exists() {
+        return legacy;
+    }
+    path
+}
+
+/// Adopt the data directory written by the pre-rename build the first time the
+/// renamed application starts.
+pub(super) fn migrate_legacy_data() {
+    let Some(new_dirs) = directories::ProjectDirs::from("com", "plfin", "PLFIN") else {
+        return;
+    };
+    let Some(legacy_dirs) = directories::ProjectDirs::from(
+        legacy::QUALIFIER,
+        legacy::ORGANIZATION,
+        legacy::APPLICATION,
+    ) else {
+        return;
+    };
+    let _ = adopt_legacy_dir(legacy_dirs.data_dir(), new_dirs.data_dir());
+}
+
+/// Move (or copy, across filesystems) `legacy_dir` into `new_dir` when the new
+/// location has no database yet, renaming the database file on the way.
+pub(super) fn adopt_legacy_dir(legacy_dir: &Path, new_dir: &Path) -> std::io::Result<()> {
+    if legacy_dir == new_dir || !legacy_dir.is_dir() || new_dir.join(DATABASE_FILE).exists() {
+        return Ok(());
+    }
+    if !new_dir.exists() && std::fs::rename(legacy_dir, new_dir).is_ok() {
+        rename_legacy_database(new_dir);
+        return Ok(());
+    }
+    copy_dir_all(legacy_dir, new_dir)?;
+    std::fs::remove_dir_all(legacy_dir)?;
+    rename_legacy_database(new_dir);
+    Ok(())
+}
+
+fn rename_legacy_database(dir: &Path) {
+    let legacy = dir.join(legacy::DATABASE_FILE);
+    let current = dir.join(DATABASE_FILE);
+    if !legacy.exists() || current.exists() {
+        return;
+    }
+    if std::fs::rename(&legacy, &current).is_err() {
+        return;
+    }
+    // Sidecars hold committed pages that were not checkpointed yet; carry them
+    // over so an unclean shutdown does not lose transactions.
+    for suffix in ["-wal", "-shm"] {
+        let from = PathBuf::from(format!("{}{}", legacy.display(), suffix));
+        let to = PathBuf::from(format!("{}{}", current.display(), suffix));
+        let _ = std::fs::rename(from, to);
+    }
+}
+
+fn copy_dir_all(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for entry in std::fs::read_dir(from)? {
+        let entry = entry?;
+        let kind = entry.file_type()?;
+        let target = to.join(entry.file_name());
+        if kind.is_dir() {
+            copy_dir_all(&entry.path(), &target)?;
+        } else if kind.is_file() {
+            std::fs::copy(entry.path(), &target)?;
+        }
+    }
+    Ok(())
 }
 
 pub(super) fn backup_dir() -> PathBuf {

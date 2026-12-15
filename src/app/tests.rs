@@ -3,7 +3,7 @@ use rust_decimal::Decimal;
 
 use crate::models::Settings;
 
-use super::helpers::csv_escape;
+use super::helpers::{adopt_legacy_dir, csv_escape};
 use super::*;
 
 #[test]
@@ -61,6 +61,46 @@ fn same_path_detects_equivalent_names() {
     assert!(!same_path(&file, &dir.join("other.db")));
 
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn adopts_legacy_data_directory() {
+    let root = std::env::temp_dir().join(format!("plfin-migrate-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let legacy = root.join("legacy");
+    let current = root.join("current");
+    std::fs::create_dir_all(legacy.join("backups")).unwrap();
+    std::fs::write(legacy.join("ledger.db"), b"db").unwrap();
+    std::fs::write(legacy.join("ledger.db-wal"), b"wal").unwrap();
+    std::fs::write(legacy.join("backups").join("ledger-auto.db"), b"x").unwrap();
+
+    adopt_legacy_dir(&legacy, &current).unwrap();
+
+    assert!(!legacy.exists());
+    assert_eq!(std::fs::read(current.join("plfin.db")).unwrap(), b"db");
+    assert_eq!(std::fs::read(current.join("plfin.db-wal")).unwrap(), b"wal");
+    assert!(current.join("backups").join("ledger-auto.db").exists());
+
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn keeps_existing_new_database_when_adopting() {
+    let root = std::env::temp_dir().join(format!("plfin-migrate-keep-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let legacy = root.join("legacy");
+    let current = root.join("current");
+    std::fs::create_dir_all(&legacy).unwrap();
+    std::fs::create_dir_all(&current).unwrap();
+    std::fs::write(legacy.join("ledger.db"), b"old").unwrap();
+    std::fs::write(current.join("plfin.db"), b"new").unwrap();
+
+    adopt_legacy_dir(&legacy, &current).unwrap();
+
+    assert_eq!(std::fs::read(current.join("plfin.db")).unwrap(), b"new");
+    assert!(legacy.join("ledger.db").exists());
+
+    let _ = std::fs::remove_dir_all(&root);
 }
 
 #[test]

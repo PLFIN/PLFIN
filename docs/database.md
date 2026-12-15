@@ -15,6 +15,14 @@ be encrypted from **Settings → Encryption**.
 Backups are written to `backups/`, JSON exports to `exports/`, and invoice PDFs
 to `invoices/` below the same data directory.
 
+### Upgrading from the old name
+
+On first start after the rename, the data directory of the previous `Ledger`
+release is moved to the location above (and `ledger.db` becomes `plfin.db`), so
+existing databases, backups, preferences and recovery keys are kept. If the
+directory cannot be moved, the old database is opened in place instead of
+starting an empty one.
+
 ## Schema
 
 ```sql
