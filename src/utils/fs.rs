@@ -119,7 +119,7 @@ mod tests {
     fn restricts_file_and_directory_permissions() {
         use std::os::unix::fs::PermissionsExt;
 
-        let dir = std::env::temp_dir().join(format!("ledger-perms-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("plfin-perms-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("private.db");
@@ -145,7 +145,7 @@ mod tests {
     fn creates_and_writes_private_files() {
         use std::os::unix::fs::PermissionsExt;
 
-        let dir = std::env::temp_dir().join(format!("ledger-private-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("plfin-private-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("secret");

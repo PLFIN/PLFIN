@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a self-contained Linux AppImage for Ledger.
+# Builds a self-contained Linux AppImage for PLFIN.
 #
 # The bundle includes the application, desktop entry, icons, libxkbcommon,
 # libwayland-client, their non-system dependencies, and XKB keyboard data.
@@ -20,8 +20,8 @@
 #   packaging/linux/appimage.sh --skip-build
 #
 # Output:
-#   dist/ledger-<version>-<arch>.AppImage
-#   dist/ledger-<version>-<arch>.AppImage.sha256
+#   dist/plfin-<version>-<arch>.AppImage
+#   dist/plfin-<version>-<arch>.AppImage.sha256
 set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
@@ -73,14 +73,14 @@ while [ $# -gt 0 ]; do
 done
 
 if [ "$SKIP_BUILD" -eq 0 ]; then
-  echo "Building ledger $VERSION for $TARGET"
+  echo "Building plfin $VERSION for $TARGET"
   cargo build --release --locked --target "$TARGET"
 fi
 
-BIN="target/$TARGET/release/ledger"
+BIN="target/$TARGET/release/plfin"
 HOST_TARGET="$(rustc -vV 2>/dev/null | sed -n 's/^host: //p')"
-if [ ! -f "$BIN" ] && [ "$TARGET" = "$HOST_TARGET" ] && [ -f "target/release/ledger" ]; then
-  BIN="target/release/ledger"
+if [ ! -f "$BIN" ] && [ "$TARGET" = "$HOST_TARGET" ] && [ -f "target/release/plfin" ]; then
+  BIN="target/release/plfin"
 fi
 if [ ! -f "$BIN" ]; then
   echo "error: $BIN not found (did the build succeed?)" >&2
@@ -103,9 +103,9 @@ EOF
   exit 1
 fi
 
-STAGE_NAME="ledger-$VERSION-$ARCH.AppDir"
+STAGE_NAME="plfin-$VERSION-$ARCH.AppDir"
 STAGE="dist/$STAGE_NAME"
-OUT="dist/ledger-$VERSION-$ARCH.AppImage"
+OUT="dist/plfin-$VERSION-$ARCH.AppImage"
 
 rm -rf "$STAGE" "$OUT" "$OUT.sha256"
 mkdir -p "$STAGE/usr/bin" \
@@ -114,30 +114,30 @@ mkdir -p "$STAGE/usr/bin" \
          "$STAGE/usr/share/icons/hicolor/256x256/apps" \
          "$STAGE/usr/share/icons/hicolor/scalable/apps"
 
-install -Dm755 "$BIN" "$STAGE/usr/bin/ledger"
+install -Dm755 "$BIN" "$STAGE/usr/bin/plfin"
 install -Dm755 packaging/linux/AppRun "$STAGE/AppRun"
 
-if [ -f packaging/ledger-256.png ]; then
-  install -Dm644 packaging/ledger-256.png \
-    "$STAGE/usr/share/icons/hicolor/256x256/apps/ledger.png"
+if [ -f packaging/plfin-256.png ]; then
+  install -Dm644 packaging/plfin-256.png \
+    "$STAGE/usr/share/icons/hicolor/256x256/apps/plfin.png"
 elif command -v rsvg-convert >/dev/null 2>&1; then
-  rsvg-convert -w 256 -h 256 packaging/ledger.svg \
-    -o "$STAGE/usr/share/icons/hicolor/256x256/apps/ledger.png"
+  rsvg-convert -w 256 -h 256 packaging/plfin.svg \
+    -o "$STAGE/usr/share/icons/hicolor/256x256/apps/plfin.png"
 elif command -v magick >/dev/null 2>&1; then
-  magick -background none packaging/ledger.svg -resize 256x256 \
-    "$STAGE/usr/share/icons/hicolor/256x256/apps/ledger.png"
+  magick -background none packaging/plfin.svg -resize 256x256 \
+    "$STAGE/usr/share/icons/hicolor/256x256/apps/plfin.png"
 else
-  echo "error: packaging/ledger-256.png is missing and no SVG rasterizer is available" >&2
+  echo "error: packaging/plfin-256.png is missing and no SVG rasterizer is available" >&2
   exit 1
 fi
-install -Dm644 packaging/ledger.svg \
-  "$STAGE/usr/share/icons/hicolor/scalable/apps/ledger.svg"
-cp "$STAGE/usr/share/icons/hicolor/256x256/apps/ledger.png" "$STAGE/ledger.png"
+install -Dm644 packaging/plfin.svg \
+  "$STAGE/usr/share/icons/hicolor/scalable/apps/plfin.svg"
+cp "$STAGE/usr/share/icons/hicolor/256x256/apps/plfin.png" "$STAGE/plfin.png"
 
-sed 's|__OUT__/bin/ledger|ledger|g' packaging/ledger.desktop \
-  > "$STAGE/ledger.desktop"
-install -Dm644 "$STAGE/ledger.desktop" \
-  "$STAGE/usr/share/applications/ledger.desktop"
+sed 's|__OUT__/bin/plfin|plfin|g' packaging/plfin.desktop \
+  > "$STAGE/plfin.desktop"
+install -Dm644 "$STAGE/plfin.desktop" \
+  "$STAGE/usr/share/applications/plfin.desktop"
 
 # Resolve a shared library through the loader cache, common multiarch paths, or
 # the Nix store (for local builds on NixOS).
@@ -205,7 +205,7 @@ copy_library() {
   fi
 }
 
-if [ -z "${LEDGER_APPIMAGE_SKIP_LIBS:-}" ]; then
+if [ -z "${PLFIN_APPIMAGE_SKIP_LIBS:-}" ]; then
   for lib in \
     libxkbcommon.so.0 \
     libwayland-client.so.0 \
@@ -216,8 +216,8 @@ if [ -z "${LEDGER_APPIMAGE_SKIP_LIBS:-}" ]; then
       copy_library "$path"
     fi
   done
-  if [ -n "${LEDGER_APPIMAGE_EXTRA_LIBS:-}" ]; then
-    IFS=':' read -r -a extra <<<"$LEDGER_APPIMAGE_EXTRA_LIBS"
+  if [ -n "${PLFIN_APPIMAGE_EXTRA_LIBS:-}" ]; then
+    IFS=':' read -r -a extra <<<"$PLFIN_APPIMAGE_EXTRA_LIBS"
     for path in "${extra[@]}"; do
       copy_library "$path"
     done
@@ -225,10 +225,10 @@ if [ -z "${LEDGER_APPIMAGE_SKIP_LIBS:-}" ]; then
 fi
 
 # Bundle XKB data so keyboard input works on systems without /usr/share/X11/xkb.
-if [ -z "${LEDGER_APPIMAGE_SKIP_XKB:-}" ]; then
+if [ -z "${PLFIN_APPIMAGE_SKIP_XKB:-}" ]; then
   XKB_ROOT=""
-  if [ -n "${LEDGER_APPIMAGE_XKB_ROOT:-}" ]; then
-    XKB_ROOT="$LEDGER_APPIMAGE_XKB_ROOT"
+  if [ -n "${PLFIN_APPIMAGE_XKB_ROOT:-}" ]; then
+    XKB_ROOT="$PLFIN_APPIMAGE_XKB_ROOT"
   elif [ -d /usr/share/X11/xkb ]; then
     XKB_ROOT="/usr/share/X11/xkb"
   elif [ -d /nix/store ]; then

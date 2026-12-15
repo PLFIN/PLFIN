@@ -123,9 +123,9 @@ impl App {
             Ok(encrypted) => encrypted,
             Err(error) => {
                 startup_error = Some(format!(
-                    "Ledger could not read the database at {}.\n\n{error}\n\n\
+                    "PLFIN could not read the database at {}.\n\n{error}\n\n\
                      Your data file was not modified. Restore a backup from the data \
-                     folder or fix the file, then restart Ledger.",
+                     folder or fix the file, then restart PLFIN.",
                     path.display()
                 ));
                 false
@@ -140,9 +140,9 @@ impl App {
                 Ok(db) => db,
                 Err(error) => {
                     startup_error = Some(format!(
-                        "Ledger could not open the database at {}.\n\n{error}\n\n\
+                        "PLFIN could not open the database at {}.\n\n{error}\n\n\
                          Your data file was not modified. Restore a backup from the data \
-                         folder or fix the file, then restart Ledger.",
+                         folder or fix the file, then restart PLFIN.",
                         path.display()
                     ));
                     Database::open(Path::new(":memory:"))
@@ -236,7 +236,7 @@ impl App {
 
     pub fn window_title(&self) -> String {
         let name = if self.settings.company_name.trim().is_empty() {
-            "Ledger".to_string()
+            "PLFIN".to_string()
         } else {
             self.settings.company_name.clone()
         };
@@ -1172,7 +1172,7 @@ impl App {
             }
             Message::PickRestore => {
                 if let Some(path) = rfd::FileDialog::new()
-                    .add_filter("Ledger database", &["db"])
+                    .add_filter("PLFIN database", &["db"])
                     .pick_file()
                 {
                     let key = self.db_key.as_ref().map(|key| key.as_str());
@@ -1200,7 +1200,7 @@ impl App {
                 }
             }
             Message::ExportJson => {
-                let path = export_dir().join(format!("ledger-export-{}.json", today()));
+                let path = export_dir().join(format!("plfin-export-{}.json", today()));
                 match backup::export_json(&self.db, &path) {
                     Ok(()) => self.toast_ok(format!("Exported {}", path.display())),
                     Err(e) => self.toast_err(format!("Export failed: {}", e)),
@@ -1301,7 +1301,7 @@ impl App {
 
         let key = self.db_key.clone();
         let key_str = key.as_ref().map(|key| key.as_str());
-        // Refuse anything that is not a healthy Ledger database before the
+        // Refuse anything that is not a healthy PLFIN database before the
         // live file is touched. The read-only validation does not modify the
         // chosen file.
         backup::validate_database(source, key_str)?;

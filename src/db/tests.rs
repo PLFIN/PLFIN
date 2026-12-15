@@ -1001,7 +1001,7 @@ fn test_insert_invoice_without_lines() {
 
 #[test]
 fn test_encrypted_database_round_trips() {
-    let dir = std::env::temp_dir().join(format!("ledger-encryption-test-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("plfin-encryption-test-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let plain_path = dir.join("plain.db");

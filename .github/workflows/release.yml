@@ -253,17 +253,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          keychain="$RUNNER_TEMP/ledger-signing.keychain-db"
+          keychain="$RUNNER_TEMP/plfin-signing.keychain-db"
           echo "$APPLE_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
-          security create-keychain -p ledger "$keychain"
+          security create-keychain -p plfin "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
-          security unlock-keychain -p ledger "$keychain"
+          security unlock-keychain -p plfin "$keychain"
           security import "$RUNNER_TEMP/cert.p12" -k "$keychain" \
             -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
           security list-keychains -d user -s "$keychain" \
             $(security list-keychains -d user | tr -d '"')
           security set-key-partition-list -S apple-tool:,apple:,codesign: \
-            -s -k ledger "$keychain"
+            -s -k plfin "$keychain"
           rm -f "$RUNNER_TEMP/cert.p12"
 
       - name: Build and package
@@ -343,7 +343,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.validate.outputs.tag }}
-          name: Ledger ${{ needs.validate.outputs.version }}
+          name: PLFIN ${{ needs.validate.outputs.version }}
           draft: false
           prerelease: ${{ contains(needs.validate.outputs.tag, '-') }}
           generate_release_notes: true

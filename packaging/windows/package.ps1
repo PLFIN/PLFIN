@@ -1,4 +1,4 @@
-# Builds a portable ZIP distribution of Ledger for Windows.
+# Builds a portable ZIP distribution of PLFIN for Windows.
 #
 # Usage (from repo root):
 #   pwsh -File packaging/windows/package.ps1
@@ -6,8 +6,8 @@
 #   pwsh -File packaging/windows/package.ps1 -SkipBuild
 #
 # Output:
-#   dist/ledger-<version>-<target>.zip
-#   dist/ledger-<version>-<target>.zip.sha256
+#   dist/plfin-<version>-<target>.zip
+#   dist/plfin-<version>-<target>.zip.sha256
 param(
     [string]$Target = "",
     [string]$Version = "",
@@ -39,16 +39,16 @@ if (-not $Target) {
 $Target = $Target.Trim()
 
 if (-not $SkipBuild) {
-    Write-Host "Building ledger $Version for $Target"
+    Write-Host "Building plfin $Version for $Target"
     & cargo build --release --locked --target $Target
     if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
 }
 
-$exe = Join-Path $Root "target\$Target\release\ledger.exe"
+$exe = Join-Path $Root "target\$Target\release\plfin.exe"
 if (-not (Test-Path $exe)) { throw "build output not found: $exe" }
 
 $arch = ($Target -split '-')[0]
-$stageName = "ledger-$Version-windows-$arch"
+$stageName = "plfin-$Version-windows-$arch"
 $stage = Join-Path $Root "dist\$stageName"
 $zip = Join-Path $Root "dist\$stageName.zip"
 
@@ -57,12 +57,12 @@ if (Test-Path $zip) { Remove-Item -Force $zip }
 if (Test-Path "$zip.sha256") { Remove-Item -Force "$zip.sha256" }
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 
-Copy-Item $exe (Join-Path $stage "ledger.exe")
+Copy-Item $exe (Join-Path $stage "plfin.exe")
 
 if ($env:WINDOWS_CERTIFICATE_PFX) {
     $signtool = Get-Command signtool.exe -ErrorAction SilentlyContinue
     if (-not $signtool) { throw "signtool.exe was not found; install the Windows SDK" }
-    $pfx = Join-Path ([IO.Path]::GetTempPath()) "ledger-signing.pfx"
+    $pfx = Join-Path ([IO.Path]::GetTempPath()) "plfin-signing.pfx"
     [IO.File]::WriteAllBytes(
         $pfx,
         [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE_PFX)
@@ -70,32 +70,32 @@ if ($env:WINDOWS_CERTIFICATE_PFX) {
     & $signtool.Source sign /f $pfx `
         /p $env:WINDOWS_CERTIFICATE_PASSWORD `
         /fd SHA256 /tr "http://timestamp.digicert.com" /td SHA256 `
-        (Join-Path $stage "ledger.exe")
+        (Join-Path $stage "plfin.exe")
     if ($LASTEXITCODE -ne 0) { throw "signtool failed" }
     Remove-Item -Force $pfx
 }
 
 Copy-Item "README.md" (Join-Path $stage "README.md")
 Copy-Item "LICENSE" (Join-Path $stage "LICENSE")
-if (Test-Path "packaging\ledger.ico") {
-    Copy-Item "packaging\ledger.ico" (Join-Path $stage "ledger.ico")
+if (Test-Path "packaging\plfin.ico") {
+    Copy-Item "packaging\plfin.ico" (Join-Path $stage "plfin.ico")
 }
 
 @"
-Ledger for Windows
+PLFIN for Windows
 ==================
 
 Version: $Version
 Target:  $Target
 
-Run  ledger.exe  to start the application. The build is portable: no
+Run  plfin.exe  to start the application. The build is portable: no
 installer or administrator rights are required.
 
 Data (SQLite database and PDF exports) is stored under:
 
-    %APPDATA%\ledger\Ledger\data
+    %APPDATA%\plfin\PLFIN\data
 
-To use a custom icon for a shortcut, point it at ledger.ico.
+To use a custom icon for a shortcut, point it at plfin.ico.
 "@ | Set-Content -Encoding ASCII (Join-Path $stage "README.txt")
 
 Compress-Archive -Path $stage -DestinationPath $zip -CompressionLevel Optimal

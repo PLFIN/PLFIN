@@ -7,7 +7,7 @@ pub fn load_zoom() -> u16 {
 }
 
 /// Persist UI zoom percent alongside theme settings and update the in-memory
-/// scale. Mirrors `crate::util::save_zoom` in zoom-ref.rs; ledger keeps zoom in
+/// scale. Mirrors `crate::util::save_zoom` in zoom-ref.rs; plfin keeps zoom in
 /// `prefs.toml`, so it reuses `crate::ui::theme::save_zoom`.
 pub fn save_zoom(zoom: u16) {
     let zoom = zoom.clamp(80, 300);

@@ -1,9 +1,9 @@
-# Contributing to Ledger
+# Contributing to PLFIN
 
-Thank you for your interest in contributing to Ledger. This document explains how
+Thank you for your interest in contributing to PLFIN. This document explains how
 to set up a development environment, propose changes, and submit pull requests.
 
-Ledger is a desktop accounting and invoicing application written in Rust with
+PLFIN is a desktop accounting and invoicing application written in Rust with
 [iced](https://iced.rs). Contributions of all sizes are welcome: bug fixes,
 documentation improvements, new features, and tests.
 
@@ -30,8 +30,8 @@ Optional but recommended:
 ### Clone and build
 
 ```bash
-git clone https://github.com/yashsio/ledger.git
-cd ledger
+git clone https://github.com/PLFIN/PLFIN.git
+cd plfin
 cargo build
 ```
 
@@ -124,7 +124,7 @@ Reference related issues in the body when applicable (e.g. `Closes #123`).
 
 When reporting a bug, include:
 
-- Ledger version (or commit hash)
+- PLFIN version (or commit hash)
 - Operating system and version
 - Steps to reproduce
 - Expected vs. actual behavior

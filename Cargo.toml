@@ -1,22 +1,22 @@
 [package]
-name = "ledger"
+name = "plfin"
 version = "0.3.0"
 edition = "2021"
 description = "A polished desktop accounting and invoicing application built with iced"
 license = "GPL-3.0-only"
 authors = ["Yash Sharma"]
-repository = "https://github.com/yashsio/ledger"
-homepage = "https://github.com/yashsio/ledger"
+repository = "https://github.com/PLFIN/PLFIN"
+homepage = "https://github.com/PLFIN/PLFIN"
 readme = "README.md"
 keywords = ["accounting", "invoicing", "finance", "iced", "sqlite"]
 categories = ["finance", "gui"]
 
 [lib]
-name = "ledger"
+name = "plfin"
 path = "src/lib.rs"
 
 [[bin]]
-name = "ledger"
+name = "plfin"
 path = "src/main.rs"
 
 [dependencies]

@@ -84,7 +84,7 @@ fn startup_error_view(app: &App) -> Element<'_, Message> {
     let message = app.startup_error.as_deref().unwrap_or_default();
     let card = container(
         iced::widget::column![
-            text("Ledger could not open your data")
+            text("PLFIN could not open your data")
                 .size(theme::sz(20.0))
                 .style(theme::text_danger),
             text(message)

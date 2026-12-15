@@ -1,13 +1,13 @@
 # Preferences and custom theme
 
-Ledger reads `prefs.toml` from the Ledger data directory. On first run it creates
+PLFIN reads `prefs.toml` from the PLFIN data directory. On first run it creates
 a template file there. Edit it; colors reload automatically, and `zoom` is persisted across sessions.
 
 Data directory examples:
 
-- Linux: `~/.local/share/Ledger/prefs.toml`
-- macOS: `~/Library/Application Support/com.ledger.Ledger/prefs.toml`
-- Windows: `%APPDATA%\ledger\Ledger\prefs.toml`
+- Linux: `~/.local/share/PLFIN/prefs.toml`
+- macOS: `~/Library/Application Support/com.plfin.PLFIN/prefs.toml`
+- Windows: `%APPDATA%\plfin\PLFIN\prefs.toml`
 
 All keys are optional; unspecified values fall back to the built-in ink/amber
 theme. Unknown keys are ignored. The schema is intentionally small and stable.

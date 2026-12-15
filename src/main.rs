@@ -8,5 +8,5 @@ fn main() -> iced::Result {
     if std::env::var("WGPU_BACKEND").is_err() {
         std::env::set_var("WGPU_BACKEND", "vulkan");
     }
-    ledger::run()
+    plfin::run()
 }

@@ -1,7 +1,7 @@
 #!/bin/sh
-# Launcher for the Ledger Linux release.
+# Launcher for the PLFIN Linux release.
 #
-# Ledger's GUI stack (winit/iced) loads libwayland-client and libxkbcommon at
+# PLFIN's GUI stack (winit/iced) loads libwayland-client and libxkbcommon at
 # runtime. Generic distributions keep them in the normal loader path, but
 # NixOS keeps packages in the Nix store and does not put them in /usr/lib.
 # When a NixOS system is detected, add the needed store libraries to the
@@ -24,7 +24,7 @@ is_nixos() {
   [ -e /etc/NIXOS ] || [ -e /run/current-system ]
 }
 
-if is_nixos && [ -d /nix/store ] && [ -z "${LEDGER_SKIP_NIX_WRAP:-}" ]; then
+if is_nixos && [ -d /nix/store ] && [ -z "${PLFIN_SKIP_NIX_WRAP:-}" ]; then
   for dir in \
     /nix/store/*-libxkbcommon-[0-9]*/lib \
     /nix/store/*-wayland-[0-9]*/lib \
@@ -64,4 +64,4 @@ if [ -n "${NIX_LD:-}" ] && [ -n "${LD_LIBRARY_PATH:-}" ]; then
   export NIX_LD_LIBRARY_PATH="${NIX_LD_LIBRARY_PATH:+$NIX_LD_LIBRARY_PATH:}$LD_LIBRARY_PATH"
 fi
 
-exec "$HERE/ledger-bin" "$@"
+exec "$HERE/plfin-bin" "$@"

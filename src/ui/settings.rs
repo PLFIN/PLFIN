@@ -257,7 +257,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
     } else {
         column![
             text(
-                "Encrypt the database with a passphrase. You will need it every time Ledger starts."
+                "Encrypt the database with a passphrase. You will need it every time PLFIN starts."
                     .to_string()
             )
             .size(theme::sz(11.0))

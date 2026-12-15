@@ -130,8 +130,8 @@ pub fn write_default_theme_template(path: &Path) -> std::io::Result<()> {
     crate::utils::write_private_file(path, DEFAULT_THEME_TOML.as_bytes())
 }
 
-pub const DEFAULT_THEME_TOML: &str = r##"# Ledger preferences.
-# File location: <Ledger data dir>/prefs.toml
+pub const DEFAULT_THEME_TOML: &str = r##"# PLFIN preferences.
+# File location: <PLFIN data dir>/prefs.toml
 # All values are optional. Unknown keys are ignored.
 #
 # zoom = 115
@@ -262,7 +262,7 @@ pub fn mono_bold() -> Font {
 pub fn app_theme() -> Theme {
     let c = current_theme_config().colors;
     Theme::custom(
-        "Ledger Ink".to_string(),
+        "PLFIN Ink".to_string(),
         Palette {
             background: c.bg,
             text: c.text,
@@ -860,7 +860,7 @@ mod tests {
 
     #[test]
     fn saves_zoom_alongside_colors() {
-        let dir = std::env::temp_dir().join(format!("ledger-prefs-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("plfin-prefs-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("prefs.toml");
         std::fs::write(&path, "[colors]\nprimary = \"#FF0000\"\n").unwrap();
@@ -884,7 +884,7 @@ mod tests {
 
     #[test]
     fn reloads_prefs_toml() {
-        let dir = std::env::temp_dir().join(format!("ledger-prefs-reload-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("plfin-prefs-reload-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("prefs.toml");
         std::fs::write(

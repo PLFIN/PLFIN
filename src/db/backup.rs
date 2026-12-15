@@ -38,7 +38,7 @@ pub fn snapshot(conn: &Connection, path: &Path) -> Result<()> {
 pub fn create_backup(conn: &Connection, dir: &Path, label: &str) -> Result<PathBuf> {
     fs::create_dir_all(dir)?;
     crate::utils::restrict_dir(dir);
-    let path = dir.join(format!("ledger-{}-{}.db", timestamp(), label));
+    let path = dir.join(format!("plfin-{}-{}.db", timestamp(), label));
     snapshot(conn, &path)?;
     prune(dir, MAX_BACKUPS)?;
     Ok(path)
@@ -157,7 +157,7 @@ pub fn rekey_existing(dir: &Path, old_key: Option<&str>, new_key: &str) -> Resul
     Ok(report)
 }
 
-/// Verify that `path` is a healthy Ledger SQLite database. Pass the database
+/// Verify that `path` is a healthy PLFIN SQLite database. Pass the database
 /// key when validating an encrypted snapshot.
 pub fn validate_database(path: &Path, key: Option<&str>) -> Result<()> {
     use rusqlite::OpenFlags;
@@ -186,7 +186,7 @@ pub fn validate_database(path: &Path, key: Option<&str>) -> Result<()> {
     )?;
     if tables < 3 {
         return Err(DbError::Parse(
-            "the selected file is not a Ledger database".to_string(),
+            "the selected file is not a PLFIN database".to_string(),
         ));
     }
     Ok(())
@@ -212,7 +212,7 @@ pub fn export_json(db: &Database, path: &Path) -> Result<()> {
         crate::utils::restrict_dir(parent);
     }
     let export = Export {
-        format: "ledger-export",
+        format: "plfin-export",
         version: env!("CARGO_PKG_VERSION"),
         exported_at: Local::now().to_rfc3339(),
         settings: &db.get_settings()?,
@@ -233,11 +233,8 @@ mod tests {
     use rust_decimal::Decimal;
 
     fn temp_dir(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!(
-            "ledger-backup-test-{}-{}",
-            std::process::id(),
-            name
-        ));
+        let dir =
+            std::env::temp_dir().join(format!("plfin-backup-test-{}-{}", std::process::id(), name));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
@@ -291,7 +288,7 @@ mod tests {
     fn prune_keeps_newest_snapshots() {
         let dir = temp_dir("prune");
         for i in 0..5 {
-            fs::write(dir.join(format!("ledger-2020010{i}-000000-auto.db")), b"x").unwrap();
+            fs::write(dir.join(format!("plfin-2020010{i}-000000-auto.db")), b"x").unwrap();
         }
         prune(&dir, 2).unwrap();
         let remaining = backups(&dir).unwrap();
@@ -378,7 +375,7 @@ mod tests {
     }
 
     #[test]
-    fn rejects_non_ledger_database() {
+    fn rejects_non_plfin_database() {
         let dir = temp_dir("reject");
         let path = dir.join("other.db");
         {
@@ -407,7 +404,7 @@ mod tests {
         let path = dir.join("export.json");
         export_json(&db, &path).unwrap();
         let json = fs::read_to_string(&path).unwrap();
-        assert!(json.contains("\"format\": \"ledger-export\""));
+        assert!(json.contains("\"format\": \"plfin-export\""));
         assert!(json.contains("\"invoice_number\": \"INV-001\""));
         assert!(json.contains("\"name\": \"Acme\""));
         let _ = fs::remove_dir_all(&dir);

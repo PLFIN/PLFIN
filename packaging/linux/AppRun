@@ -1,5 +1,5 @@
 #!/bin/sh
-# AppRun for the Ledger AppImage.
+# AppRun for the PLFIN AppImage.
 #
 # The AppImage runtime sets APPDIR to the mounted bundle. When the AppDir is
 # run directly, fall back to the script's own directory.
@@ -22,4 +22,4 @@ if [ -d "$HERE/usr/share/X11/xkb" ] && [ -z "${XKB_CONFIG_ROOT:-}" ]; then
   export XKB_CONFIG_ROOT="$HERE/usr/share/X11/xkb"
 fi
 
-exec "$HERE/usr/bin/ledger" "$@"
+exec "$HERE/usr/bin/plfin" "$@"

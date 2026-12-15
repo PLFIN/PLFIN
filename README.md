@@ -1,25 +1,25 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/yashsio/ledger/main/packaging/ledger.svg" width="88" alt="Ledger icon">
+  <img src="https://raw.githubusercontent.com/PLFIN/PLFIN/main/packaging/plfin.svg" width="100" alt="PLFIN icon">
 </p>
 
-<h1 align="center">Ledger</h1>
+<h1 align="center">PLFIN</h1>
 
 <p align="center">
   Small-business accounting that stays on your computer.
 </p>
 
 <p align="center">
-  <a href="https://github.com/yashsio/ledger/actions/workflows/ci.yml"><img src="https://github.com/yashsio/ledger/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/yashsio/ledger/actions/workflows/release.yml"><img src="https://github.com/yashsio/ledger/actions/workflows/release.yml/badge.svg" alt="Release"></a>
+  <a href="https://github.com/PLFIN/PLFIN/actions/workflows/ci.yml"><img src="https://github.com/PLFIN/PLFIN/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/PLFIN/PLFIN/actions/workflows/release.yml"><img src="https://github.com/PLFIN/PLFIN/actions/workflows/release.yml/badge.svg" alt="Release"></a>
 </p>
 
-Ledger is a native desktop app for invoices, clients, expenses, and payments.
+PLFIN is a native desktop app for invoices, clients, expenses, and payments.
 It runs offline, stores everything in a local SQLite database, and produces
 print-ready PDFs. No account, no server, no browser tab.
 
 Built in Rust with [iced](https://iced.rs).
 
-![Ledger preview](ledger-preview.png)
+![PLFIN preview](plfin-preview.png)
 
 ## What you get
 
@@ -37,39 +37,39 @@ Built in Rust with [iced](https://iced.rs).
 ## Install
 
 Download the latest package from
-[Releases](https://github.com/yashsio/ledger/releases).
+[Releases](https://github.com/PLFIN/PLFIN/releases).
 
 | Platform | Package |
 |----------|---------|
-| Linux x86_64 | `ledger-<version>-x86_64.AppImage` (recommended) |
-| Linux x86_64 | `ledger-<version>-linux-x86_64.tar.gz` |
-| Windows x86_64 | `ledger-<version>-windows-x86_64.zip` |
-| macOS arm64 | `ledger-<version>-macos-arm64.dmg` |
-| macOS x86_64 | `ledger-<version>-macos-x86_64.dmg` |
+| Linux x86_64 | `plfin-<version>-x86_64.AppImage` (recommended) |
+| Linux x86_64 | `plfin-<version>-linux-x86_64.tar.gz` |
+| Windows x86_64 | `plfin-<version>-windows-x86_64.zip` |
+| macOS arm64 | `plfin-<version>-macos-arm64.dmg` |
+| macOS x86_64 | `plfin-<version>-macos-x86_64.dmg` |
 
 **Linux**
 
 ```bash
-chmod +x ledger-<version>-x86_64.AppImage
-./ledger-<version>-x86_64.AppImage
+chmod +x plfin-<version>-x86_64.AppImage
+./plfin-<version>-x86_64.AppImage
 ```
 
-**macOS:** open the DMG and drag Ledger to Applications. Unsigned builds need
+**macOS:** open the DMG and drag PLFIN to Applications. Unsigned builds need
 right-click → Open on first launch.
 
-**Windows:** extract the ZIP and run `ledger.exe`. If SmartScreen appears,
+**Windows:** extract the ZIP and run `plfin.exe`. If SmartScreen appears,
 choose **More info → Run anyway**.
 
 **NixOS**
 
 ```bash
-nix run github:yashsio/ledger
+nix run github:PLFIN/PLFIN
 # or
-nix profile install github:yashsio/ledger
+nix profile install github:PLFIN/PLFIN
 ```
 
 The AppImage bundles its own GUI runtime libraries. On other Linux systems,
-install `libxkbcommon` and `libwayland-client` if Ledger reports them missing.
+install `libxkbcommon` and `libwayland-client` if PLFIN reports them missing.
 
 ## Quick start
 

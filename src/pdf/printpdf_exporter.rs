@@ -44,8 +44,8 @@ impl PdfExporter for PrintPdfExporter {
                 invoice.client_name.trim()
             }
         );
-        doc.metadata.info.creator = "Ledger".to_string();
-        doc.metadata.info.producer = "Ledger".to_string();
+        doc.metadata.info.creator = "PLFIN".to_string();
+        doc.metadata.info.producer = "PLFIN".to_string();
 
         for ops in pages {
             doc.pages
@@ -221,9 +221,9 @@ fn load_fonts() -> Fonts {
 
 fn font_id(face: FontFace) -> FontId {
     FontId(match face {
-        FontFace::Regular => "ledger-regular".to_string(),
-        FontFace::Bold => "ledger-bold".to_string(),
-        FontFace::Italic => "ledger-italic".to_string(),
+        FontFace::Regular => "plfin-regular".to_string(),
+        FontFace::Bold => "plfin-bold".to_string(),
+        FontFace::Italic => "plfin-italic".to_string(),
     })
 }
 

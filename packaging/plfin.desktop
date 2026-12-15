@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Ledger
+Name=PLFIN
 GenericName=Accounting & Invoicing
 Comment=Desktop accounting and invoicing application
-Exec=__OUT__/bin/ledger
-Icon=ledger
+Exec=__OUT__/bin/plfin
+Icon=plfin
 Terminal=false
 Categories=Office;Finance;
-Keywords=accounting;invoicing;ledger;finance;
+Keywords=accounting;invoicing;plfin;finance;
 StartupNotify=true

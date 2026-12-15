@@ -1,6 +1,6 @@
 # Database
 
-Ledger uses SQLite through `rusqlite`, compiled with
+PLFIN uses SQLite through `rusqlite`, compiled with
 `bundled-sqlcipher-vendored-openssl`. Databases are plaintext by default and can
 be encrypted from **Settings → Encryption**.
 
@@ -8,9 +8,9 @@ be encrypted from **Settings → Encryption**.
 
 | Platform | Path |
 |----------|------|
-| Linux | `~/.local/share/ledger/ledger.db` |
-| macOS | `~/Library/Application Support/com.ledger.Ledger/ledger.db` |
-| Windows | `%APPDATA%\ledger\Ledger\data\ledger.db` |
+| Linux | `~/.local/share/plfin/plfin.db` |
+| macOS | `~/Library/Application Support/com.plfin.PLFIN/plfin.db` |
+| Windows | `%APPDATA%\plfin\PLFIN\data\plfin.db` |
 
 Backups are written to `backups/`, JSON exports to `exports/`, and invoice PDFs
 to `invoices/` below the same data directory.
@@ -145,7 +145,7 @@ Restore performs these steps:
 
 1. Refuse the live database path itself as a restore source.
 2. Validate the selected file read-only: `PRAGMA integrity_check`, schema
-   version, and the presence of Ledger tables.
+   version, and the presence of PLFIN tables.
 3. Write a `pre-restore` snapshot of the live database.
 4. Copy the selected file into the data directory so the chosen backup is not
    consumed, and remove stale `-wal` and `-shm` sidecars.
@@ -166,7 +166,7 @@ Changing the passphrase exports and verifies a new encrypted copy, prepares the
 new recovery file first, then swaps the database and snapshots. A failure before
 the swap leaves the old passphrase and recovery file valid.
 
-A recovery key protects against a forgotten passphrase. Ledger stores an
+A recovery key protects against a forgotten passphrase. PLFIN stores an
 AES-256-GCM wrap of the passphrase in `recovery.key` (mode `0600`) and shows the
 recovery key once. The recovery key and `recovery.key` are both required to
 unlock; neither is stored in the database. Losing both the passphrase and the

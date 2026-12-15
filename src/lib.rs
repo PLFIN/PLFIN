@@ -1,4 +1,4 @@
-//! Ledger — a polished desktop accounting & invoicing application.
+//! PLFIN — a polished desktop accounting & invoicing application.
 //!
 //! The crate is split into a reusable domain layer ([`models`], [`db`],
 //! [`pdf`], [`utils`]) and an iced-based presentation layer ([`app`], [`ui`]).
@@ -54,10 +54,10 @@ fn install_desktop_library_hint() {
         let message = format!("{info}");
         if message.contains("XKBNotFound") || message.contains("NoWaylandLib") {
             eprintln!(
-                "\nLedger could not load the desktop libraries it needs.\n\
+                "\nPLFIN could not load the desktop libraries it needs.\n\
                  \n\
-                 On NixOS, run the packaged launcher (`./ledger`), or install\n\
-                 with the flake: `nix run github:yashsio/ledger`.\n\
+                 On NixOS, run the packaged launcher (`./plfin`), or install\n\
+                 with the flake: `nix run github:PLFIN/PLFIN`.\n\
                  \n\
                  On other distributions install the missing packages:\n\
                  \x20 Debian/Ubuntu: sudo apt install libxkbcommon0 libwayland-client0\n\

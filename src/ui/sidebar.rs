@@ -35,7 +35,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
 
     container(
         column![
-            text("LEDGER")
+            text("PLFIN")
                 .size(theme::sz(20.0))
                 .font(theme::mono_bold())
                 .style(theme::text_brand),

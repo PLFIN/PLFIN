@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a macOS .app bundle (and optional DMG / ZIP) for Ledger.
+# Builds a macOS .app bundle (and optional DMG / ZIP) for PLFIN.
 # Must run on macOS with the Xcode Command Line Tools installed.
 #
 # Usage:
@@ -9,9 +9,9 @@
 #   ./packaging/macos/make_app.sh --version 0.2.0 --dmg --zip
 #
 # Output:
-#   dist/Ledger.app
-#   dist/Ledger-<version>-<arch>.dmg      (with --dmg)
-#   dist/Ledger-<version>-<arch>.zip      (with --zip)
+#   dist/PLFIN.app
+#   dist/PLFIN-<version>-<arch>.dmg      (with --dmg)
+#   dist/PLFIN-<version>-<arch>.zip      (with --zip)
 set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
@@ -77,32 +77,32 @@ if command -v rustup >/dev/null 2>&1; then
 fi
 
 export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-11.0}"
-echo "Building ledger $VERSION for $TARGET"
+echo "Building plfin $VERSION for $TARGET"
 cargo build --release --locked --target "$TARGET"
 
-APP="dist/Ledger.app"
+APP="dist/PLFIN.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-install -m 755 "target/$TARGET/release/ledger" "$APP/Contents/MacOS/ledger"
+install -m 755 "target/$TARGET/release/plfin" "$APP/Contents/MacOS/plfin"
 install -m 644 LICENSE "$APP/Contents/Resources/LICENSE"
 
-ICON_SRC="packaging/ledger-1024.png"
+ICON_SRC="packaging/plfin-1024.png"
 if [ ! -f "$ICON_SRC" ]; then
   if command -v rsvg-convert >/dev/null 2>&1; then
-    rsvg-convert -w 1024 -h 1024 packaging/ledger.svg -o /tmp/ledger-1024.png
-    ICON_SRC="/tmp/ledger-1024.png"
+    rsvg-convert -w 1024 -h 1024 packaging/plfin.svg -o /tmp/plfin-1024.png
+    ICON_SRC="/tmp/plfin-1024.png"
   elif command -v magick >/dev/null 2>&1; then
-    magick -background none packaging/ledger.svg -resize 1024x1024 /tmp/ledger-1024.png
-    ICON_SRC="/tmp/ledger-1024.png"
+    magick -background none packaging/plfin.svg -resize 1024x1024 /tmp/plfin-1024.png
+    ICON_SRC="/tmp/plfin-1024.png"
   else
-    echo "error: packaging/ledger-1024.png is missing and no SVG rasterizer is available" >&2
+    echo "error: packaging/plfin-1024.png is missing and no SVG rasterizer is available" >&2
     exit 1
   fi
 fi
 
-ICONSET="dist/ledger.iconset"
-ICNS="dist/ledger.icns"
+ICONSET="dist/plfin.iconset"
+ICNS="dist/plfin.icns"
 rm -rf "$ICONSET" "$ICNS"
 mkdir -p "$ICONSET"
 
@@ -126,21 +126,21 @@ else
 fi
 
 iconutil -c icns -o "$ICNS" "$ICONSET"
-install -m 644 "$ICNS" "$APP/Contents/Resources/ledger.icns"
+install -m 644 "$ICNS" "$APP/Contents/Resources/plfin.icns"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Ledger</string>
-  <key>CFBundleDisplayName</key><string>Ledger</string>
-  <key>CFBundleExecutable</key><string>ledger</string>
-  <key>CFBundleIdentifier</key><string>com.ledger.Ledger</string>
+  <key>CFBundleName</key><string>PLFIN</string>
+  <key>CFBundleDisplayName</key><string>PLFIN</string>
+  <key>CFBundleExecutable</key><string>plfin</string>
+  <key>CFBundleIdentifier</key><string>com.plfin.PLFIN</string>
   <key>CFBundleVersion</key><string>$BUNDLE_VERSION</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleIconFile</key><string>ledger.icns</string>
+  <key>CFBundleIconFile</key><string>plfin.icns</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
@@ -166,9 +166,9 @@ else
 fi
 
 if [ "$MAKE_DMG" -eq 1 ]; then
-  DMG="dist/ledger-$VERSION-macos-$ARCH.dmg"
+  DMG="dist/plfin-$VERSION-macos-$ARCH.dmg"
   rm -f "$DMG" "$DMG.sha256"
-  hdiutil create -volname Ledger -srcfolder "$APP" -ov -format UDZO "$DMG" >/dev/null
+  hdiutil create -volname PLFIN -srcfolder "$APP" -ov -format UDZO "$DMG" >/dev/null
   (
     cd dist
     shasum -a 256 "$(basename "$DMG")" > "$(basename "$DMG").sha256"
@@ -177,7 +177,7 @@ if [ "$MAKE_DMG" -eq 1 ]; then
 fi
 
 if [ "$MAKE_ZIP" -eq 1 ]; then
-  ZIP="dist/ledger-$VERSION-macos-$ARCH.zip"
+  ZIP="dist/plfin-$VERSION-macos-$ARCH.zip"
   rm -f "$ZIP" "$ZIP.sha256"
   ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
   (

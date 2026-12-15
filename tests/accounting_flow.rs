@@ -3,8 +3,8 @@
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use ledger::db::Database;
-use ledger::models::{Client, Invoice, InvoiceLine, InvoiceStatus, Payment};
+use plfin::db::Database;
+use plfin::models::{Client, Invoice, InvoiceLine, InvoiceStatus, Payment};
 use rust_decimal::Decimal;
 
 fn temp_db_path(label: &str) -> PathBuf {
@@ -13,7 +13,7 @@ fn temp_db_path(label: &str) -> PathBuf {
         .unwrap()
         .as_nanos();
     std::env::temp_dir().join(format!(
-        "ledger-it-{label}-{}-{nanos}.db",
+        "plfin-it-{label}-{}-{nanos}.db",
         std::process::id()
     ))
 }

@@ -1,6 +1,6 @@
 # Architecture
 
-Ledger is split into a domain layer and a presentation layer so the accounting
+PLFIN is split into a domain layer and a presentation layer so the accounting
 logic can be tested without a window.
 
 ```

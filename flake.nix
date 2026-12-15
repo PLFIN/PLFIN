@@ -1,5 +1,5 @@
 {
-  description = "Ledger - A desktop accounting and invoicing application built with iced";
+  description = "PLFIN - A desktop accounting and invoicing application built with iced";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -53,8 +53,8 @@
             !(type == "directory" && builtins.elem (baseNameOf path) [ "target" ]);
         };
 
-        ledger = rustPlatform.buildRustPackage {
-          pname = "ledger";
+        plfin = rustPlatform.buildRustPackage {
+          pname = "plfin";
           version = "0.3.0";
           src = src;
           cargoLock.lockFile = ./Cargo.lock;
@@ -64,28 +64,28 @@
             mkdir -p $out/share/applications \
                      $out/share/icons/hicolor/scalable/apps \
                      $out/share/icons/hicolor/256x256/apps
-            sed -e "s|__OUT__|$out|g" packaging/ledger.desktop \
-              > $out/share/applications/com.ledger.Ledger.desktop
-            cp packaging/ledger.svg $out/share/icons/hicolor/scalable/apps/ledger.svg
+            sed -e "s|__OUT__|$out|g" packaging/plfin.desktop \
+              > $out/share/applications/com.plfin.PLFIN.desktop
+            cp packaging/plfin.svg $out/share/icons/hicolor/scalable/apps/plfin.svg
             ${pkgs.librsvg}/bin/rsvg-convert -w 256 -h 256 \
-              packaging/ledger.svg \
-              -o $out/share/icons/hicolor/256x256/apps/ledger.png
-            wrapProgram $out/bin/ledger \
+              packaging/plfin.svg \
+              -o $out/share/icons/hicolor/256x256/apps/plfin.png
+            wrapProgram $out/bin/plfin \
               --prefix LD_LIBRARY_PATH : "${libPath}" \
               --set XKB_CONFIG_ROOT "${pkgs.xkeyboard-config}/share/X11/xkb"
           '';
         };
       in
       {
-        packages.default = ledger;
+        packages.default = plfin;
 
         apps.default = {
           type = "app";
-          program = "${ledger}/bin/ledger";
+          program = "${plfin}/bin/plfin";
         };
 
         checks."windows-cross-check" = rustPlatform.buildRustPackage {
-          pname = "ledger-windows-cross-check";
+          pname = "plfin-windows-cross-check";
           version = "0.3.0";
           src = src;
           cargoLock.lockFile = ./Cargo.lock;
@@ -124,7 +124,7 @@
           shellHook = ''
             export LD_LIBRARY_PATH="${libPath}"
             export WGPU_BACKEND="vulkan"
-            echo "Ledger GUI dev shell"
+            echo "PLFIN GUI dev shell"
             echo "  rustc: $(rustc --version)"
             echo "  cargo: $(cargo --version)"
             echo ""

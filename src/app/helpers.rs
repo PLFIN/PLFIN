@@ -176,7 +176,7 @@ pub(super) fn sanitize_filename(name: &str) -> String {
 }
 
 pub(super) fn data_directory() -> PathBuf {
-    if let Some(dirs) = directories::ProjectDirs::from("com", "ledger", "Ledger") {
+    if let Some(dirs) = directories::ProjectDirs::from("com", "plfin", "PLFIN") {
         let dir = dirs.data_dir().to_path_buf();
         let _ = std::fs::create_dir_all(&dir);
         crate::utils::restrict_dir(&dir);
@@ -187,7 +187,7 @@ pub(super) fn data_directory() -> PathBuf {
 }
 
 pub(super) fn database_path() -> PathBuf {
-    data_directory().join("ledger.db")
+    data_directory().join("plfin.db")
 }
 
 pub(super) fn backup_dir() -> PathBuf {

@@ -51,13 +51,13 @@ fn range_dates_are_ordered() {
 
 #[test]
 fn same_path_detects_equivalent_names() {
-    let dir = std::env::temp_dir().join(format!("ledger-same-path-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("plfin-same-path-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
-    let file = dir.join("ledger.db");
+    let file = dir.join("plfin.db");
     std::fs::write(&file, b"x").unwrap();
 
-    assert!(same_path(&file, &dir.join(".").join("ledger.db")));
+    assert!(same_path(&file, &dir.join(".").join("plfin.db")));
     assert!(!same_path(&file, &dir.join("other.db")));
 
     let _ = std::fs::remove_dir_all(&dir);

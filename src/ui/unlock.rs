@@ -8,7 +8,7 @@ use crate::app::{App, Message};
 /// Full-window unlock screen shown before an encrypted database is opened.
 pub fn view(app: &App) -> Element<'_, Message> {
     let mut form = column![
-        text("LEDGER")
+        text("PLFIN")
             .size(theme::sz(24.0))
             .font(theme::mono_bold())
             .style(theme::text_accent),

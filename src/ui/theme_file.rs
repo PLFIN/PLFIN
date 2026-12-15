@@ -1,6 +1,6 @@
 //! `prefs.toml` support.
 //!
-//! Ledger reads `<data_dir>/prefs.toml`. The stable schema is:
+//! PLFIN reads `<data_dir>/prefs.toml`. The stable schema is:
 //! `zoom = 115` plus `[colors]` tokens. Unknown keys are ignored.
 //! Colors accept `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`, `rgb(...)`,
 //! `rgba(...)`, `transparent`, `black`, `white`, or `{ r=, g=, b=, a= }`.
