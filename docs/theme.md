@@ -5,9 +5,9 @@ a template file there. Edit it; colors reload automatically, and `zoom` is persi
 
 Data directory examples:
 
-- Linux: `~/.local/share/PLFIN/prefs.toml`
+- Linux: `~/.local/share/plfin/prefs.toml`
 - macOS: `~/Library/Application Support/com.plfin.PLFIN/prefs.toml`
-- Windows: `%APPDATA%\plfin\PLFIN\prefs.toml`
+- Windows: `%APPDATA%\plfin\PLFIN\data\prefs.toml`
 
 All keys are optional; unspecified values fall back to the built-in ink/amber
 theme. Unknown keys are ignored. The schema is intentionally small and stable.
