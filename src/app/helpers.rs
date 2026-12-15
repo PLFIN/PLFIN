@@ -315,6 +315,26 @@ pub(super) fn export_dir() -> PathBuf {
     data_directory().join("exports")
 }
 
+/// First unused `<stem>.json`, `<stem>-2.json`, … path in the export directory,
+/// so repeated exports on the same day never overwrite each other.
+pub(super) fn unique_json_export_path(stem: &str) -> PathBuf {
+    free_json_path(&export_dir(), stem)
+}
+
+pub(super) fn free_json_path(dir: &Path, stem: &str) -> PathBuf {
+    let first = dir.join(format!("{stem}.json"));
+    if !first.exists() {
+        return first;
+    }
+    for n in 2..1000 {
+        let candidate = dir.join(format!("{stem}-{n}.json"));
+        if !candidate.exists() {
+            return candidate;
+        }
+    }
+    first
+}
+
 pub(super) fn write_csv(name: &str, rows: &[Vec<String>]) -> std::io::Result<PathBuf> {
     let dir = export_dir();
     std::fs::create_dir_all(&dir)?;

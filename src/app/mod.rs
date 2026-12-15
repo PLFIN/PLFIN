@@ -22,9 +22,9 @@ mod types;
 
 pub use forms::*;
 use helpers::{
-    backup_dir, data_directory, database_path, export_dir, migrate_legacy_data, move_file,
-    parse_date_strict, parse_decimal_optional, parse_decimal_strict, publish_recovery,
-    recovery_path, remove_sidecars, same_path, sanitize_filename, write_csv,
+    backup_dir, data_directory, database_path, migrate_legacy_data, move_file, parse_date_strict,
+    parse_decimal_optional, parse_decimal_strict, publish_recovery, recovery_path, remove_sidecars,
+    same_path, sanitize_filename, unique_json_export_path, write_csv,
 };
 pub use helpers::{
     currency_choices, currency_symbol, expense_categories, parse_date, parse_date_opt, parse_dec,
@@ -1201,7 +1201,7 @@ impl App {
                 }
             }
             Message::ExportJson => {
-                let path = export_dir().join(format!("plfin-export-{}.json", today()));
+                let path = unique_json_export_path(&format!("plfin-export-{}", today()));
                 match backup::export_json(&self.db, &path) {
                     Ok(()) => self.toast_ok(format!("Exported {}", path.display())),
                     Err(e) => self.toast_err(format!("Export failed: {}", e)),

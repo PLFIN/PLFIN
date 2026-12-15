@@ -3,7 +3,7 @@ use rust_decimal::Decimal;
 
 use crate::models::Settings;
 
-use super::helpers::{adopt_legacy_dir, csv_escape};
+use super::helpers::{adopt_legacy_dir, csv_escape, free_json_path};
 use super::*;
 
 #[test]
@@ -101,6 +101,30 @@ fn keeps_existing_new_database_when_adopting() {
     assert!(legacy.join("ledger.db").exists());
 
     let _ = std::fs::remove_dir_all(&root);
+}
+
+#[test]
+fn same_day_exports_do_not_overwrite() {
+    let dir = std::env::temp_dir().join(format!("plfin-export-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+
+    let stem = "plfin-export-2026-12-15";
+    let first = free_json_path(&dir, stem);
+    assert_eq!(first.file_name().unwrap(), "plfin-export-2026-12-15.json");
+    std::fs::write(&first, b"{}").unwrap();
+
+    let second = free_json_path(&dir, stem);
+    assert_eq!(
+        second.file_name().unwrap(),
+        "plfin-export-2026-12-15-2.json"
+    );
+    std::fs::write(&second, b"{}").unwrap();
+
+    let third = free_json_path(&dir, stem);
+    assert_eq!(third.file_name().unwrap(), "plfin-export-2026-12-15-3.json");
+
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
