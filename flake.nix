@@ -30,6 +30,8 @@
           rustc = rustToolchain;
         };
 
+        version = (builtins.fromTOML (builtins.readFile ./Cargo.toml)).package.version;
+
         guiLibs = with pkgs; [
           libxkbcommon
           wayland
@@ -55,7 +57,7 @@
 
         plfin = rustPlatform.buildRustPackage {
           pname = "plfin";
-          version = "0.3.0";
+          inherit version;
           src = src;
           cargoLock.lockFile = ./Cargo.lock;
           nativeBuildInputs = [ pkgs.pkg-config pkgs.makeWrapper pkgs.librsvg pkgs.perl ];
@@ -86,7 +88,7 @@
 
         checks."windows-cross-check" = rustPlatform.buildRustPackage {
           pname = "plfin-windows-cross-check";
-          version = "0.3.0";
+          inherit version;
           src = src;
           cargoLock.lockFile = ./Cargo.lock;
           doCheck = false;
