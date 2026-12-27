@@ -278,15 +278,11 @@ pub fn app_theme() -> Theme {
 // Radii / borders / shadows
 // ---------------------------------------------------------------------------
 
-fn radius(value: f32) -> iced::border::Radius {
-    value.into()
-}
-
-pub fn solid_border(color: Color, width: f32, r: f32) -> Border {
+pub fn solid_border(color: Color, width: f32) -> Border {
     Border {
         color,
         width,
-        radius: radius(r),
+        radius: 0.0.into(),
     }
 }
 
@@ -316,7 +312,7 @@ pub fn panel(theme: &Theme) -> container::Style {
     container::Style {
         background: Some(Background::Color(c.surface)),
         text_color: Some(c.text),
-        border: solid_border(c.border, 1.0, 10.0),
+        border: solid_border(c.border, 1.0),
         shadow: soft_shadow(&c),
         ..Default::default()
     }
@@ -327,7 +323,7 @@ pub fn card(theme: &Theme) -> container::Style {
     container::Style {
         background: Some(Background::Color(c.surface_alt)),
         text_color: Some(c.text),
-        border: solid_border(c.border, 1.0, 8.0),
+        border: solid_border(c.border, 1.0),
         ..Default::default()
     }
 }
@@ -341,7 +337,7 @@ pub fn sidebar(theme: &Theme) -> container::Style {
     container::Style {
         background: Some(Background::Color(c.sidebar)),
         text_color: Some(c.sidebar_text),
-        border: solid_border(c.border, 1.0, 0.0),
+        border: solid_border(c.border, 1.0),
         ..Default::default()
     }
 }
@@ -367,7 +363,7 @@ pub fn accent_card(theme: &Theme, level: Badge) -> container::Style {
     container::Style {
         background: Some(Background::Color(c.surface)),
         text_color: Some(c.text),
-        border: solid_border(accent, 1.0, 8.0),
+        border: solid_border(accent, 1.0),
         shadow: soft_shadow(&c),
         ..Default::default()
     }
@@ -411,7 +407,7 @@ pub fn row_container(theme: &Theme, selected: bool) -> container::Style {
             c.surface_alt
         })),
         text_color: Some(c.text),
-        border: solid_border(if selected { c.primary } else { c.border }, 1.0, 8.0),
+        border: solid_border(if selected { c.primary } else { c.border }, 1.0),
         ..Default::default()
     }
 }
@@ -438,7 +434,7 @@ pub fn badge(theme: &Theme, level: Badge) -> container::Style {
     container::Style {
         background: Some(Background::Color(bg)),
         text_color: Some(badge_text(theme, level)),
-        border: solid_border(Color::TRANSPARENT, 0.0, 999.0),
+        border: solid_border(Color::TRANSPARENT, 0.0),
         ..Default::default()
     }
 }
@@ -474,7 +470,7 @@ pub fn swatch(theme: &Theme, badge: Badge) -> container::Style {
     };
     container::Style {
         background: Some(Background::Color(bg)),
-        border: solid_border(Color::TRANSPARENT, 0.0, 999.0),
+        border: solid_border(Color::TRANSPARENT, 0.0),
         ..Default::default()
     }
 }
@@ -484,7 +480,7 @@ pub fn tooltip(theme: &Theme) -> container::Style {
     container::Style {
         background: Some(Background::Color(c.sidebar)),
         text_color: Some(c.sidebar_text),
-        border: solid_border(c.border, 1.0, 6.0),
+        border: solid_border(c.border, 1.0),
         ..Default::default()
     }
 }
@@ -497,7 +493,7 @@ fn button_base(c: &Colors) -> button::Style {
     button::Style {
         background: None,
         text_color: c.text,
-        border: solid_border(Color::TRANSPARENT, 0.0, 6.0),
+        border: solid_border(Color::TRANSPARENT, 0.0),
         shadow: Shadow::default(),
         snap: false,
     }
@@ -507,17 +503,17 @@ pub fn primary_button(theme: &Theme, status: button::Status) -> button::Style {
     let c = colors(theme);
     let mut style = button_base(&c);
     style.background = Some(Background::Color(c.primary));
-    style.border = solid_border(c.primary, 1.0, 6.0);
+    style.border = solid_border(c.primary, 1.0);
     style.text_color = c.primary_text;
     match status {
         button::Status::Hovered => {
             style.background = Some(Background::Color(c.primary_hi));
-            style.border = solid_border(c.primary_hi, 1.0, 6.0);
+            style.border = solid_border(c.primary_hi, 1.0);
         }
         button::Status::Pressed => style.background = Some(Background::Color(c.primary)),
         button::Status::Disabled => {
             style.background = Some(Background::Color(c.surface_alt));
-            style.border = solid_border(c.border, 1.0, 6.0);
+            style.border = solid_border(c.border, 1.0);
             style.text_color = c.faint;
         }
         button::Status::Active => {}
@@ -529,12 +525,12 @@ pub fn ghost_button(theme: &Theme, status: button::Status) -> button::Style {
     let c = colors(theme);
     let mut style = button_base(&c);
     style.text_color = c.muted;
-    style.border = solid_border(c.border, 1.0, 6.0);
+    style.border = solid_border(c.border, 1.0);
     match status {
         button::Status::Hovered => {
             style.background = Some(Background::Color(c.surface_alt));
             style.text_color = c.text;
-            style.border = solid_border(c.border_hi, 1.0, 6.0);
+            style.border = solid_border(c.border_hi, 1.0);
         }
         button::Status::Pressed => {
             style.background = Some(Background::Color(c.input_bg));
@@ -555,7 +551,7 @@ pub fn danger_button(theme: &Theme, status: button::Status) -> button::Style {
     let mut style = button_base(&c);
     style.text_color = c.danger;
     style.background = Some(Background::Color(c.input_bg));
-    style.border = solid_border(c.danger, 1.0, 6.0);
+    style.border = solid_border(c.danger, 1.0);
     match status {
         button::Status::Hovered => {
             style.background = Some(Background::Color(c.danger));
@@ -564,7 +560,7 @@ pub fn danger_button(theme: &Theme, status: button::Status) -> button::Style {
         button::Status::Pressed => style.background = Some(Background::Color(c.surface_alt)),
         button::Status::Disabled => {
             style.text_color = c.faint;
-            style.border = solid_border(c.border, 1.0, 6.0);
+            style.border = solid_border(c.border, 1.0);
         }
         button::Status::Active => {}
     }
@@ -581,15 +577,15 @@ pub fn nav_button(theme: &Theme, status: button::Status, selected: bool) -> butt
     if selected {
         style.text_color = c.primary;
         style.background = Some(Background::Color(c.surface_alt));
-        style.border = solid_border(c.primary, 1.0, 6.0);
+        style.border = solid_border(c.primary, 1.0);
     } else {
         style.text_color = c.muted;
-        style.border = solid_border(c.border, 1.0, 6.0);
+        style.border = solid_border(c.border, 1.0);
         match status {
             button::Status::Hovered => {
                 style.background = Some(Background::Color(c.sidebar_active));
                 style.text_color = c.text;
-                style.border = solid_border(c.border_hi, 1.0, 6.0);
+                style.border = solid_border(c.border_hi, 1.0);
             }
             button::Status::Pressed => {
                 style.background = Some(Background::Color(c.input_bg));
@@ -615,11 +611,11 @@ pub fn row_button(theme: &Theme, status: button::Status, selected: bool) -> butt
     } else {
         c.surface_alt
     }));
-    style.border = solid_border(if selected { c.primary } else { c.border }, 1.0, 8.0);
+    style.border = solid_border(if selected { c.primary } else { c.border }, 1.0);
     if let button::Status::Hovered = status {
         if !selected {
             style.background = Some(Background::Color(c.surface));
-            style.border = solid_border(c.border_hi, 1.0, 8.0);
+            style.border = solid_border(c.border_hi, 1.0);
         }
     }
     style
@@ -628,11 +624,11 @@ pub fn row_button(theme: &Theme, status: button::Status, selected: bool) -> butt
 pub fn segment_button(theme: &Theme, status: button::Status, selected: bool) -> button::Style {
     let c = colors(theme);
     let mut style = button_base(&c);
-    style.border = solid_border(c.border, 1.0, 6.0);
+    style.border = solid_border(c.border, 1.0);
     if selected {
         style.background = Some(Background::Color(c.primary));
         style.text_color = c.primary_text;
-        style.border = solid_border(c.primary, 1.0, 6.0);
+        style.border = solid_border(c.primary, 1.0);
     } else {
         style.background = Some(Background::Color(c.surface));
         style.text_color = c.muted;
@@ -641,7 +637,7 @@ pub fn segment_button(theme: &Theme, status: button::Status, selected: bool) -> 
         if !selected {
             style.background = Some(Background::Color(c.surface_alt));
             style.text_color = c.text;
-            style.border = solid_border(c.border_hi, 1.0, 6.0);
+            style.border = solid_border(c.border_hi, 1.0);
         }
     }
     style
@@ -661,7 +657,7 @@ pub fn text_input(theme: &Theme, status: ti::Status) -> ti::Style {
     };
     ti::Style {
         background: Background::Color(c.input_bg),
-        border: solid_border(border_color, width, 8.0),
+        border: solid_border(border_color, width),
         icon: c.muted,
         placeholder: c.faint,
         value: c.text,
@@ -680,7 +676,7 @@ pub fn pick_list(theme: &Theme, status: pl::Status) -> pl::Style {
         placeholder_color: c.faint,
         handle_color: c.muted,
         background: Background::Color(c.input_bg),
-        border: solid_border(border_color, 1.0, 8.0),
+        border: solid_border(border_color, 1.0),
     }
 }
 
@@ -688,7 +684,7 @@ pub fn pick_menu(theme: &Theme) -> iced::overlay::menu::Style {
     let c = colors(theme);
     iced::overlay::menu::Style {
         background: Background::Color(c.surface),
-        border: solid_border(c.border, 1.0, 8.0),
+        border: solid_border(c.border, 1.0),
         text_color: c.text,
         selected_text_color: c.primary_text,
         selected_background: Background::Color(c.primary),
@@ -704,10 +700,10 @@ pub fn scrollable(theme: &Theme, _status: sl::Status) -> sl::Style {
     let c = colors(theme);
     let rail = sl::Rail {
         background: Some(Background::Color(c.surface)),
-        border: solid_border(Color::TRANSPARENT, 0.0, 4.0),
+        border: solid_border(Color::TRANSPARENT, 0.0),
         scroller: sl::Scroller {
             background: Background::Color(c.border_hi),
-            border: solid_border(Color::TRANSPARENT, 0.0, 4.0),
+            border: solid_border(Color::TRANSPARENT, 0.0),
         },
     };
     sl::Style {
@@ -717,7 +713,7 @@ pub fn scrollable(theme: &Theme, _status: sl::Status) -> sl::Style {
         gap: None,
         auto_scroll: sl::AutoScroll {
             background: Background::Color(c.surface),
-            border: solid_border(c.border, 1.0, 4.0),
+            border: solid_border(c.border, 1.0),
             shadow: Shadow::default(),
             icon: c.muted,
         },
@@ -741,13 +737,15 @@ pub fn checkbox_style(theme: &Theme, status: checkbox::Status) -> checkbox::Styl
     checkbox::Style {
         background: Background::Color(background),
         icon_color: c.primary_text,
-        border: solid_border(border, 1.0, 4.0),
+        border: solid_border(border, 1.0),
         text_color: Some(if enabled { c.muted } else { c.faint }),
     }
 }
 
 pub fn toggler_style(theme: &Theme, status: toggler::Status) -> toggler::Style {
-    toggler::default(theme, status)
+    let mut style = toggler::default(theme, status);
+    style.border_radius = Some(0.0.into());
+    style
 }
 
 pub fn slider_style(theme: &Theme, _status: slider::Status) -> slider::Style {
@@ -759,12 +757,12 @@ pub fn slider_style(theme: &Theme, _status: slider::Status) -> slider::Style {
                 Background::Color(c.surface_alt),
             ),
             width: 4.0,
-            border: solid_border(Color::TRANSPARENT, 0.0, 2.0),
+            border: solid_border(Color::TRANSPARENT, 0.0),
         },
         handle: slider::Handle {
             shape: slider::HandleShape::Rectangle {
                 width: 12,
-                border_radius: radius(3.0),
+                border_radius: 0.0.into(),
             },
             background: Background::Color(c.primary),
             border_width: 0.0,
