@@ -1,6 +1,6 @@
 name: Install Linux GUI dependencies
 
-description: Install the X11, Wayland, font, and Vulkan development packages required to build iced.
+description: Install the Wayland, font, and Vulkan development packages required to build iced.
 
 runs:
   using: composite
@@ -12,17 +12,8 @@ runs:
         sudo apt-get install -y --no-install-recommends \
           pkg-config \
           libxkbcommon-dev \
-          libxkbcommon-x11-dev \
           xkb-data \
           libwayland-dev \
-          libx11-dev \
-          libxcb1-dev \
-          libxcb-render0-dev \
-          libxcb-shape0-dev \
-          libxcb-xfixes0-dev \
-          libxcursor-dev \
-          libxi-dev \
-          libxrandr-dev \
           libfontconfig1-dev \
           libfreetype6-dev \
           libvulkan-dev \

@@ -35,11 +35,6 @@
         guiLibs = with pkgs; [
           libxkbcommon
           wayland
-          libx11
-          libxcb
-          libxcursor
-          libxi
-          libxrandr
           fontconfig
           freetype
           vulkan-loader
