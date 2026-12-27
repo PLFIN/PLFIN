@@ -1162,6 +1162,7 @@ impl Layout {
                     scale_y: Some(h * 72.0 / 25.4 / logo.height_px as f32),
                     dpi: Some(72.0),
                     rotate: None,
+                    no_auto_scale: false,
                 },
             });
         }
