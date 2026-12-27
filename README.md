@@ -49,6 +49,8 @@ Download the latest package from
 
 **Linux**
 
+PLFIN is Wayland-only on Linux and requires a Wayland session.
+
 ```bash
 chmod +x plfin-<version>-x86_64.AppImage
 ./plfin-<version>-x86_64.AppImage
@@ -112,10 +114,7 @@ cargo run --release
 
 ```bash
 sudo apt-get install -y pkg-config \
-  libxkbcommon-dev libxkbcommon-x11-dev \
-  libwayland-dev libx11-dev \
-  libxcb1-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
-  libxcursor-dev libxi-dev libxrandr-dev \
+  libxkbcommon-dev libwayland-dev \
   libfontconfig1-dev libfreetype6-dev \
   libvulkan-dev libgl1-mesa-dev libegl1-mesa-dev
 ```

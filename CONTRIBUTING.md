@@ -19,7 +19,7 @@ this standard.
 
 - Rust (stable), as pinned in `rust-toolchain.toml`
 - Cargo
-- On Linux: the GUI/X11/Wayland development packages listed in
+- On Linux: the Wayland GUI development packages listed in
   `.github/actions/setup-linux/action.yml`
 
 Optional but recommended:
