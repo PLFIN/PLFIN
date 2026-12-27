@@ -11,8 +11,8 @@ if [ -z "$HERE" ]; then
   HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 fi
 
-# Bundled GUI client libraries: libxkbcommon, Wayland, and their non-system
-# dependencies. System GPU, X11, and C libraries are left to the host.
+# Bundled Wayland GUI client libraries: libxkbcommon, libwayland, and their
+# non-system dependencies. System GPU and C libraries are left to the host.
 if [ -d "$HERE/usr/lib" ]; then
   export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 fi
