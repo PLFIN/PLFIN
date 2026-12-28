@@ -126,7 +126,7 @@ fn frame_color() -> Color {
     color(FRAME)
 }
 
-fn frame_light() -> Color {
+fn frame_subtle() -> Color {
     color(FRAME_LIGHT)
 }
 
@@ -1025,7 +1025,7 @@ fn draw_page_frame() -> Vec<Op> {
         PAGE_WIDTH - INNER,
         INNER,
         PAGE_HEIGHT - INNER,
-        frame_light(),
+        frame_subtle(),
         0.25,
     ));
     ops.extend(draw_line(
