@@ -31,8 +31,9 @@ Built in Rust with [iced](https://iced.rs).
   QR code, watermark, and multi-page pagination.
 - **Data that stays yours.** Local-only storage, daily backups, validated
   restore, an append-only audit trail, and optional SQLCipher encryption.
-- **A proper desktop app.** Native window, a focused ink theme, zoomable
-  interface, and custom `prefs.toml`, keyboard-friendly forms, and no network dependency.
+- **A proper desktop app.** Native window, Catppuccin Latte and Mocha themes,
+  zoomable interface, persisted `prefs.toml` preferences, keyboard-friendly forms,
+  and no network dependency.
 
 ## Install
 

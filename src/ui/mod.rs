@@ -9,7 +9,6 @@ pub mod reports;
 pub mod settings;
 pub mod sidebar;
 pub mod theme;
-pub mod theme_file;
 pub mod unlock;
 pub mod widgets;
 

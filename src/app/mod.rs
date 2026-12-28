@@ -13,6 +13,7 @@ use crate::db::reports::{ClientStatement, OutstandingInvoice, ProfitLossReport, 
 use crate::db::{Database, DbError};
 use crate::models::{Client, Expense, Invoice, InvoiceStatus, Item, Payment, Settings};
 use crate::pdf::{PdfExporter, PrintPdfExporter};
+use crate::ui::theme::{Preferences, ThemeMode};
 use crate::utils::format_currency;
 
 mod forms;
@@ -44,6 +45,7 @@ pub struct App {
 
     pub screen: Screen,
     pub zoom: u16,
+    pub theme_mode: ThemeMode,
     pub modal: Modal,
     pub toast: Option<Toast>,
     toast_ttl: u8,
@@ -151,14 +153,16 @@ impl App {
                 }
             }
         };
-        let _ = crate::ui::theme::reload_theme_from_disk(crate::ui::theme::theme_path());
-        let zoom = crate::util::load_zoom();
+        let prefs = crate::util::load_preferences();
+        let zoom = prefs.zoom;
+        let theme_mode = prefs.theme;
         let (range_start, range_end) = range_dates(RangePreset::ThisYear);
         let mut app = Self {
             db,
             startup_error,
             screen: Screen::Dashboard,
             zoom,
+            theme_mode,
             modal: Modal::None,
             toast: None,
             toast_ttl: 0,
@@ -360,8 +364,11 @@ impl App {
         data_directory()
     }
 
-    pub fn theme_path() -> PathBuf {
-        data_directory().join("prefs.toml")
+    fn persist_preferences(&self) {
+        crate::util::save_preferences(Preferences {
+            theme: self.theme_mode,
+            zoom: self.zoom,
+        });
     }
 
     pub fn invoice_number_for(&self, id: i64) -> String {
@@ -492,15 +499,19 @@ impl App {
             }
             Message::ZoomIn => {
                 self.zoom = (self.zoom + 10).min(300);
-                crate::util::save_zoom(self.zoom);
+                self.persist_preferences();
             }
             Message::ZoomOut => {
                 self.zoom = self.zoom.saturating_sub(10).max(80);
-                crate::util::save_zoom(self.zoom);
+                self.persist_preferences();
             }
             Message::ZoomReset => {
                 self.zoom = 115;
-                crate::util::save_zoom(self.zoom);
+                self.persist_preferences();
+            }
+            Message::SetTheme(mode) => {
+                self.theme_mode = mode;
+                self.persist_preferences();
             }
             Message::Quit => return iced::exit(),
             Message::DismissToast => {

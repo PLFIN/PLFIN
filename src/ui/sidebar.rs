@@ -3,6 +3,7 @@ use iced::{Element, Fill, Length};
 
 use super::theme;
 use crate::app::{App, Message, Screen};
+use crate::ui::theme::ThemeMode;
 
 pub fn view(app: &App) -> Element<'_, Message> {
     let mut nav = column![].spacing(6).width(Fill);
@@ -16,6 +17,18 @@ pub fn view(app: &App) -> Element<'_, Message> {
         app.settings.company_name.clone()
     };
 
+    let theme_control = column![
+        text("THEME")
+            .size(theme::sz(10.0))
+            .style(theme::text_sidebar_muted),
+        row![
+            theme_option(app, ThemeMode::Ink),
+            theme_option(app, ThemeMode::Paper),
+        ]
+        .spacing(4),
+    ]
+    .spacing(6);
+
     let zoom = column![
         text("ZOOM")
             .size(theme::sz(10.0))
@@ -24,7 +37,7 @@ pub fn view(app: &App) -> Element<'_, Message> {
             btn_tiny("−", Message::ZoomOut),
             text(format!("{}%", app.zoom))
                 .size(theme::sz(11.0))
-                .style(theme::text_muted),
+                .style(theme::text_sidebar),
             btn_tiny("+", Message::ZoomIn),
             btn_tiny("reset", Message::ZoomReset),
         ]
@@ -45,11 +58,9 @@ pub fn view(app: &App) -> Element<'_, Message> {
             Space::new().height(Length::Fixed(18.0)),
             nav,
             Space::new().height(Fill),
+            theme_control,
+            Space::new().height(Length::Fixed(14.0)),
             zoom,
-            Space::new().height(Length::Fixed(12.0)),
-            text("Tip: You can customise the theme with prefs.toml, checkout path in settings")
-                .size(theme::sz(10.0))
-                .style(theme::text_sidebar_muted),
         ]
         .spacing(6)
         .padding(16),
@@ -76,10 +87,20 @@ fn nav_item(app: &App, screen: Screen) -> Element<'_, Message> {
     .into()
 }
 
+fn theme_option(app: &App, mode: ThemeMode) -> Element<'_, Message> {
+    let selected = app.theme_mode == mode;
+    button(text(mode.key()).size(theme::sz(11.0)).font(theme::MONO))
+        .on_press(Message::SetTheme(mode))
+        .width(Fill)
+        .padding([6, 8])
+        .style(move |t, status| theme::sidebar_segment_button(t, status, selected))
+        .into()
+}
+
 fn btn_tiny<'a>(label: &'static str, msg: Message) -> Element<'a, Message> {
     button(text(label).size(theme::sz(11.0)).font(theme::MONO))
         .on_press(msg)
         .padding([6, 12])
-        .style(theme::ghost_button)
+        .style(theme::sidebar_button)
         .into()
 }

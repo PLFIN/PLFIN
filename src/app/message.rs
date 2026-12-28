@@ -1,4 +1,5 @@
 use crate::models::{DiscountType, InvoiceStatus};
+use crate::ui::theme::ThemeMode;
 
 use super::types::*;
 
@@ -12,6 +13,7 @@ pub enum Message {
     ZoomIn,
     ZoomOut,
     ZoomReset,
+    SetTheme(ThemeMode),
     ToastTick,
     DismissToast,
     Quit,
