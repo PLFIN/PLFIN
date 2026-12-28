@@ -22,7 +22,9 @@ connection, and produces print-ready PDFs.
 
 Built in Rust with [iced](https://iced.rs).
 
-![PLFIN dashboard preview](plfin-preview.png)
+![PLFIN dashboard preview](./assets/screenshots/plfin-dashboard.png)
+
+Refer to [Screenshots](./assets/screenshots/) for more PLFIN visual details and information.
 
 ## Features
 
