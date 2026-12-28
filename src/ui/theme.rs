@@ -12,7 +12,7 @@ use iced::{Background, Border, Color, Font, Shadow, Theme, Vector};
 // Zoom
 // ---------------------------------------------------------------------------
 
-static ZOOM_PERCENT: AtomicU16 = AtomicU16::new(115);
+static ZOOM_PERCENT: AtomicU16 = AtomicU16::new(100);
 
 pub fn set_zoom(percent: u16) {
     ZOOM_PERCENT.store(percent.clamp(80, 300), Ordering::Relaxed);
@@ -105,7 +105,7 @@ impl Default for Preferences {
     fn default() -> Self {
         Self {
             theme: ThemeMode::default(),
-            zoom: 115,
+            zoom: 100,
         }
     }
 }
@@ -140,7 +140,7 @@ pub fn parse_preferences(text: &str) -> Result<Preferences, String> {
                     .map(|f| f.clamp(80.0, 300.0) as u16)
             })
         })
-        .unwrap_or(115);
+        .unwrap_or(100);
     Ok(Preferences { theme, zoom })
 }
 
@@ -182,10 +182,10 @@ pub const DEFAULT_PREFS_TOML: &str = r#"# PLFIN preferences.
 # All values are optional. Unknown keys are ignored.
 #
 # theme: "paper" (Catppuccin Latte) or "ink" (Catppuccin Mocha)
-# zoom = 115
+# zoom = 100
 
 theme = "paper"
-zoom = 115
+zoom = 100
 "#;
 
 // ---------------------------------------------------------------------------
@@ -1000,7 +1000,7 @@ mod tests {
         let prefs = parse_preferences(DEFAULT_PREFS_TOML).unwrap();
         assert_eq!(prefs, Preferences::default());
         assert_eq!(prefs.theme, ThemeMode::Paper);
-        assert_eq!(prefs.zoom, 115);
+        assert_eq!(prefs.zoom, 100);
     }
 
     #[test]

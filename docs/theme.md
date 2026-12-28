@@ -29,7 +29,7 @@ Data directory examples:
 
 ```toml
 theme = "paper" # "paper" or "ink"
-zoom = 115
+zoom = 100
 ```
 
 Theme names are case-insensitive. The sidebar buttons and zoom controls update
@@ -38,8 +38,9 @@ PLFIN now uses only the two built-in themes.
 
 ## Zoom
 
-`zoom` defaults to `115`, is clamped to `80..=300`, persisted across sessions,
-and updated automatically by the sidebar zoom controls.
+`zoom` defaults to `100`, is clamped to `80..=300`, persisted across sessions,
+and updated automatically by the sidebar zoom controls. Zoom buttons step by
+10% and **reset** returns to 100%.
 
 Keyboard shortcuts: **Ctrl/Cmd + +** or **Ctrl/Cmd + =** zoom in,
 **Ctrl/Cmd + -** zoom out, **Ctrl/Cmd + 0** reset (numpad keys work too).

@@ -506,7 +506,7 @@ impl App {
                 self.persist_preferences();
             }
             Message::ZoomReset => {
-                self.zoom = 115;
+                self.zoom = 100;
                 self.persist_preferences();
             }
             Message::SetTheme(mode) => {
