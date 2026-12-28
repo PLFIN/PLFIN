@@ -3,7 +3,7 @@
 #
 # The bundle includes the application, desktop entry, icons, libxkbcommon,
 # libwayland-client, their non-system dependencies, and XKB keyboard data.
-# GPU drivers, X11, and the C runtime come from the host, as AppImage expects.
+# GPU drivers and the C runtime come from the host, as AppImage expects.
 #
 # Requires appimagetool. Put it on PATH, or point APPIMAGETOOL at an extracted
 # copy:
@@ -173,8 +173,8 @@ find_library() {
   return 1
 }
 
-# Copy a library and its non-system dependencies. GPU drivers, X11, and the C
-# runtime must come from the host.
+# Copy a library and its non-system dependencies. GPU drivers and the C runtime
+# must come from the host.
 copy_library() {
   local source="$1" base dep
   [ -e "$source" ] || return 0
@@ -184,9 +184,6 @@ copy_library() {
       return 0
       ;;
     libGL.so.*|libEGL.so.*|libGLX.so.*|libOpenGL.so.*|libvulkan.so.*|libdrm.so.*|libgbm.so.*)
-      return 0
-      ;;
-    libX11.so.*|libxcb.so.*|libXau.so.*|libXdmcp.so.*|libXext.so.*|libXrender.so.*|libXfixes.so.*|libXcursor.so.*|libXrandr.so.*|libXi.so.*)
       return 0
       ;;
   esac

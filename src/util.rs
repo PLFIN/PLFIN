@@ -1,16 +1,20 @@
-//! Small persistence helpers mirroring `zoom-ref.rs` (`crate::util::*`).
+//! Small persistence helpers for UI preferences in `prefs.toml`.
 
-/// Load persisted UI zoom percent. Defaults to 115; `theme::reload_theme_from_disk`
-/// has already applied `prefs.toml`, and `theme::zoom_percent` is clamped 80..=300.
-pub fn load_zoom() -> u16 {
-    crate::ui::theme::zoom_percent()
+use crate::ui::theme::{self, Preferences};
+
+/// Load persisted UI preferences. Missing files are created with defaults.
+pub fn load_preferences() -> Preferences {
+    let prefs = theme::load_preferences(theme::prefs_path()).unwrap_or_default();
+    theme::apply_preferences(prefs);
+    prefs
 }
 
-/// Persist UI zoom percent alongside theme settings and update the in-memory
-/// scale. Mirrors `crate::util::save_zoom` in zoom-ref.rs; plfin keeps zoom in
-/// `prefs.toml`, so it reuses `crate::ui::theme::save_zoom`.
-pub fn save_zoom(zoom: u16) {
-    let zoom = zoom.clamp(80, 300);
-    let _ = crate::ui::theme::save_zoom(zoom, crate::ui::theme::theme_path());
-    crate::ui::theme::set_zoom(zoom);
+/// Persist UI preferences and apply them immediately.
+pub fn save_preferences(prefs: Preferences) {
+    let prefs = Preferences {
+        zoom: prefs.zoom.clamp(80, 300),
+        ..prefs
+    };
+    theme::apply_preferences(prefs);
+    let _ = theme::save_preferences(prefs, theme::prefs_path());
 }

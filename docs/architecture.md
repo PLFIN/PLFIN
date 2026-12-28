@@ -45,7 +45,7 @@ src/
 │   └── printpdf_exporter.rs  printpdf implementation
 └── ui/
     ├── mod.rs                Screen dispatch, page shell, modals, toasts
-    ├── theme.rs              Ink/amber theme, custom `prefs.toml`, and widget styles
+    ├── theme.rs              Catppuccin Latte/Mocha themes, `prefs.toml`, and widget styles
     ├── widgets.rs            Reusable components
     ├── sidebar.rs            Navigation
     ├── modal.rs              Form, confirmation, and editor overlays

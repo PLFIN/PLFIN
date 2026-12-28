@@ -1,11 +1,11 @@
 #!/bin/sh
 # Launcher for the PLFIN Linux release.
 #
-# PLFIN's GUI stack (winit/iced) loads libwayland-client and libxkbcommon at
-# runtime. Generic distributions keep them in the normal loader path, but
-# NixOS keeps packages in the Nix store and does not put them in /usr/lib.
-# When a NixOS system is detected, add the needed store libraries to the
-# loader path so the prebuilt binary can start.
+# PLFIN's Wayland GUI stack (winit/iced) loads libwayland-client and
+# libxkbcommon at runtime. Generic distributions keep them in the normal loader
+# path, but NixOS keeps packages in the Nix store and does not put them in
+# /usr/lib. When a NixOS system is detected, add the needed store libraries to
+# the loader path so the prebuilt binary can start.
 set -eu
 
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -32,12 +32,7 @@ if is_nixos && [ -d /nix/store ] && [ -z "${PLFIN_SKIP_NIX_WRAP:-}" ]; then
     /nix/store/*-fontconfig-[0-9]*/lib \
     /nix/store/*-freetype-[0-9]*/lib \
     /nix/store/*-libglvnd-[0-9]*/lib \
-    /nix/store/*-vulkan-loader-[0-9]*/lib \
-    /nix/store/*-libx11-[0-9]*/lib \
-    /nix/store/*-libxcb-[0-9]*/lib \
-    /nix/store/*-libxcursor-[0-9]*/lib \
-    /nix/store/*-libxi-[0-9]*/lib \
-    /nix/store/*-libxrandr-[0-9]*/lib
+    /nix/store/*-vulkan-loader-[0-9]*/lib
   do
     add_dir "$dir"
   done

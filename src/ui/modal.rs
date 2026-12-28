@@ -521,7 +521,7 @@ fn invoice_modal(app: &App) -> Element<'_, Message> {
             format!("{}{}", currency, fmt(preview.tax_amount)),
         ),
         Space::new().height(6),
-        iced::widget::rule::horizontal(1.0),
+        iced::widget::rule::horizontal(1.0).style(theme::rule),
         Space::new().height(6),
         total_row_bold("Total", format!("{}{}", currency, fmt(preview.grand_total))),
         total_row("Paid", format!("-{}{}", currency, fmt(preview.amount_paid)),),
@@ -990,7 +990,7 @@ fn payments_modal(app: &App) -> Element<'_, Message> {
         Space::new().height(10),
         history,
         Space::new().height(20),
-        iced::widget::rule::horizontal(1.0),
+        iced::widget::rule::horizontal(1.0).style(theme::rule),
         Space::new().height(18),
         text(if app.editing_payment.is_some() {
             "edit payment"

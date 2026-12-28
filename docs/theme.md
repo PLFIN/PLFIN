@@ -1,7 +1,25 @@
-# Preferences and custom theme
+# Themes and preferences
 
-PLFIN reads `prefs.toml` from the PLFIN data directory. On first run it creates
-a template file there. Edit it; colors reload automatically, and `zoom` is persisted across sessions.
+PLFIN ships with two coordinated themes built from the same semantic color
+tokens and sharp, flat geometry:
+
+- **Paper** — Catppuccin Latte: cool light layers, lavender-gray ink, a
+  paper-toned sidebar, and periwinkle-blue accents. This is the default theme.
+- **Ink** — Catppuccin Mocha: deep plum-charcoal layers, soft lavender-white
+  text, and periwinkle-blue accents.
+
+Status colors come straight from each flavor's red, green, and yellow accents.
+Latte keeps its official accent fills while using deepened text accents so
+small labels and badges stay readable on light surfaces.
+
+Switch between them with the **theme** control at the bottom of the sidebar.
+The choice is saved immediately.
+
+## Preferences file
+
+PLFIN reads `prefs.toml` from its data directory. On first run it creates a
+template file there. All keys are optional; unspecified values fall back to the
+built-in defaults. Unknown keys are ignored.
 
 Data directory examples:
 
@@ -9,53 +27,20 @@ Data directory examples:
 - macOS: `~/Library/Application Support/com.plfin.PLFIN/prefs.toml`
 - Windows: `%APPDATA%\plfin\PLFIN\data\prefs.toml`
 
-All keys are optional; unspecified values fall back to the built-in ink/amber
-theme. Unknown keys are ignored. The schema is intentionally small and stable.
+```toml
+theme = "paper" # "paper" or "ink"
+zoom = 100
+```
+
+Theme names are case-insensitive. The sidebar buttons and zoom controls update
+this file automatically. Legacy `[colors]` and `[palette]` sections are ignored;
+PLFIN now uses only the two built-in themes.
 
 ## Zoom
 
-```toml
-zoom = 115
-```
-
-`zoom` is clamped to `80..=300`, persisted across sessions, and updated
-automatically by the sidebar zoom controls.
+`zoom` defaults to `100`, is clamped to `80..=300`, persisted across sessions,
+and updated automatically by the sidebar zoom controls. Zoom buttons step by
+10% and **reset** returns to 100%.
 
 Keyboard shortcuts: **Ctrl/Cmd + +** or **Ctrl/Cmd + =** zoom in,
 **Ctrl/Cmd + -** zoom out, **Ctrl/Cmd + 0** reset (numpad keys work too).
-
-## Colors
-
-```toml
-[colors]
-bg = "#0F1115"
-surface = "#161A22"
-surface_alt = "#1E2430"
-input_bg = "#090B0F"
-sidebar = "#090B0F"
-sidebar_text = "#E8ECF2"
-sidebar_muted = "#6B778C"
-sidebar_active = "#1E2430"
-border = "#2A3140"
-border_hi = "#3A4356"
-text = "#E8ECF2"
-muted = "#A9B4C4"
-faint = "#6B778C"
-primary = "#F5A524"
-primary_hi = "#FFB84D"
-primary_text = "#1A1208"
-primary_soft = "#F5A52428"
-success = "#34D399"
-success_soft = "#34D39924"
-warning = "#FBBF24"
-warning_soft = "#FBBF2424"
-danger = "#F87171"
-danger_soft = "#F8717121"
-```
-
-Color formats: `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`, `rgb(r,g,b)`,
-`rgba(r,g,b,a)`, `transparent`, `black`, `white`, `{ r=, g=, b=, a= }`.
-`[palette]` is accepted as an alias for `[colors]`.
-
-There are no per-element overrides. Widget appearance is derived from these
-stable color tokens and the built-in styles.

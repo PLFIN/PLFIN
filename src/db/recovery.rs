@@ -7,10 +7,10 @@
 use std::fs;
 use std::path::Path;
 
-use aes_gcm::aead::{Aead, AeadCore, KeyInit};
+use aes_gcm::aead::{Aead, Generate, KeyInit};
 use aes_gcm::{Aes256Gcm, Nonce};
 use base64::{engine::general_purpose::STANDARD, Engine as _};
-use rand::RngCore;
+use rand::Rng;
 use serde::{Deserialize, Serialize};
 
 use super::{DbError, Result};
@@ -29,7 +29,7 @@ struct Wrapped {
 /// characters, for example `1A2B3C4D-...`.
 pub fn generate() -> String {
     let mut bytes = [0u8; 32];
-    rand::rngs::OsRng.fill_bytes(&mut bytes);
+    rand::rng().fill_bytes(&mut bytes);
     format_key(&bytes)
 }
 
@@ -66,7 +66,7 @@ pub fn wrap(path: &Path, passphrase: &str, recovery_key: &str) -> Result<()> {
     let key = normalize(recovery_key)
         .ok_or_else(|| DbError::Crypto("invalid recovery key".to_string()))?;
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(crypto)?;
-    let nonce = Aes256Gcm::generate_nonce(&mut rand::rngs::OsRng);
+    let nonce = Nonce::generate();
     let ciphertext = cipher
         .encrypt(&nonce, passphrase.as_bytes())
         .map_err(|_| DbError::Crypto("could not wrap passphrase".to_string()))?;
@@ -115,9 +115,10 @@ pub fn unwrap(path: &Path, recovery_key: &str) -> Result<String> {
         .decode(&file.ciphertext)
         .map_err(|_| DbError::Crypto("invalid recovery payload".to_string()))?;
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(crypto)?;
-    let nonce = Nonce::from_slice(&nonce_bytes);
+    let nonce = Nonce::try_from(nonce_bytes.as_slice())
+        .map_err(|_| DbError::Crypto("invalid recovery nonce".to_string()))?;
     let plaintext = cipher
-        .decrypt(nonce, ciphertext.as_ref())
+        .decrypt(&nonce, ciphertext.as_ref())
         .map_err(|_| DbError::Crypto("recovery key does not match this database".to_string()))?;
     String::from_utf8(plaintext)
         .map_err(|_| DbError::Crypto("invalid recovery payload".to_string()))
