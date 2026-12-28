@@ -110,6 +110,8 @@ docs: update packaging notes
 ```
 
 Reference related issues in the body when applicable (e.g. `Closes #123`).
+Release notes are generated from these commit subjects between tags, so keep
+them concise and user-facing.
 
 ## Pull requests
 
