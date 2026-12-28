@@ -27,6 +27,7 @@ jobs:
   validate:
     name: Validate release tag
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     outputs:
       tag: ${{ steps.meta.outputs.tag }}
       version: ${{ steps.meta.outputs.version }}
@@ -36,6 +37,7 @@ jobs:
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Read and verify version
         id: meta
@@ -91,6 +93,7 @@ jobs:
     name: Linux x86_64
     needs: validate
     runs-on: ubuntu-22.04
+    timeout-minutes: 60
     permissions:
       contents: read
       id-token: write
@@ -100,6 +103,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ needs.validate.outputs.tag }}
+          persist-credentials: false
 
       - name: Install Linux GUI dependencies
         uses: ./.github/actions/setup-linux
@@ -164,6 +168,7 @@ jobs:
     name: Windows x86_64
     needs: validate
     runs-on: windows-latest
+    timeout-minutes: 60
     permissions:
       contents: read
       id-token: write
@@ -176,6 +181,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ needs.validate.outputs.tag }}
+          persist-credentials: false
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -210,6 +216,7 @@ jobs:
   macos:
     name: macOS ${{ matrix.arch }}
     needs: validate
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -237,6 +244,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ needs.validate.outputs.tag }}
+          persist-credentials: false
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -320,9 +328,17 @@ jobs:
     name: Publish GitHub Release
     needs: [validate, linux, windows, macos]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.validate.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+
       - name: Download all artifacts
         uses: actions/download-artifact@v8
         with:
@@ -334,10 +350,35 @@ jobs:
         run: |
           set -euo pipefail
           cd artifacts
-          find . -maxdepth 1 -type f \( -name '*.tar.gz' -o -name '*.zip' -o -name '*.dmg' \) -printf '%f\0' \
+          find . -maxdepth 1 -type f \( -name '*.tar.gz' -o -name '*.zip' -o -name '*.dmg' -o -name '*.AppImage' \) -printf '%f\0' \
             | sort -z \
             | xargs -0 sha256sum > SHA256SUMS.txt
           cat SHA256SUMS.txt
+
+      - name: Generate release notes
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ needs.validate.outputs.tag }}
+        run: |
+          set -euo pipefail
+          prev_tag=$(git describe --tags --abbrev=0 "${RELEASE_TAG}^" 2>/dev/null || true)
+          if [[ -z "$prev_tag" ]]; then
+            prev_tag=$(git tag --sort=-version:refname | grep -vxF "$RELEASE_TAG" | head -n1 || true)
+          fi
+          if [[ -z "$prev_tag" ]]; then
+            range="$(git rev-list --max-parents=0 HEAD)..${RELEASE_TAG}"
+            since_label="project start"
+          else
+            range="${prev_tag}..${RELEASE_TAG}"
+            since_label="$prev_tag"
+          fi
+          {
+            printf '# PLFIN %s\n\n' "$RELEASE_TAG"
+            printf '## Changes since %s\n\n' "$since_label"
+            git log "$range" --pretty=format:"- %s ([%h](https://github.com/${GITHUB_REPOSITORY}/commit/%H)) by %an"
+            printf '\n'
+          } > release_notes.md
+          cat release_notes.md
 
       - name: Create or update release
         uses: softprops/action-gh-release@v3
@@ -346,10 +387,11 @@ jobs:
           name: PLFIN ${{ needs.validate.outputs.version }}
           draft: false
           prerelease: ${{ contains(needs.validate.outputs.tag, '-') }}
-          generate_release_notes: true
+          body_path: release_notes.md
           fail_on_unmatched_files: true
           files: |
             artifacts/*.tar.gz
+            artifacts/*.AppImage
             artifacts/*.zip
             artifacts/*.dmg
             artifacts/SHA256SUMS.txt
