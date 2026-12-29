@@ -51,6 +51,12 @@ rustPlatform.buildRustPackage {
   cargoBuildFlags = [ "--locked" ];
   cargoTestFlags = [ "--locked" ];
 
+  # Recent nixpkgs cargo setup hooks force crates to link against system
+  # libraries (OPENSSL_NO_VENDOR=1, LIBSQLITE3_SYS_USE_PKG_CONFIG=1). PLFIN
+  # relies on rusqlite's bundled-sqlcipher-vendored-openssl feature, so keep
+  # the vendored OpenSSL/SQLCipher build instead of using system libraries.
+  dontCargoUseSystemLibs = true;
+
   nativeBuildInputs = [
     pkg-config
     makeWrapper
